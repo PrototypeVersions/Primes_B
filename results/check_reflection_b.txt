@@ -1,0 +1,20 @@
+Checked all squarefree n <= 300000.
+Counts by (number of prime factors k, sign of W):
+    (1, 1) 25997
+    (2, 1) 66529
+    (3, 0) 61104
+    (4, -1) 13588
+    (4, 0) 11007
+    (5, 0) 3978
+    (6, -1) 15
+    (6, 1) 159
+First 6-factor n with W(n) < 0: 182490 = 2*3*5*7*11*79
+Rough 6-factor example with W < 0: 11*13*17*19*23*1031 = 1095279757  W = -0.002311
+8-factor 2*3*5*7*11*13*17*19 sign -1  W = -16.116640
+8-factor 2*3*5*7*11*13*17*1009 sign 1  W = 9.735406
+box spline [3, 7]: W/2 = +1.098612, G^(k-2)(T/2) = +1.098612 (exactly equal: True);  G(T/2) = 1.0986 vs Monte Carlo 1.1026
+box spline [5, 11, 13, 17]: W/2 = -3.218876, G^(k-2)(T/2) = -3.218876 (exactly equal: True);  G(T/2) = 7.7266 vs Monte Carlo 7.6508
+box spline [7, 11, 13, 17, 19, 23]: W/2 = +11.438341, G^(k-2)(T/2) = +11.438341 (exactly equal: True);  G(T/2) = 64.4216 vs Monte Carlo 64.2839
+box spline [11, 13, 17, 19, 23, 1031]: W/2 = -0.001156, G^(k-2)(T/2) = -0.001156 (exactly equal: True);  G(T/2) = 152.5430 vs Monte Carlo 151.9435
+4*int_0^{1/2} t/(1-t) dt = 0.772589 ;  3 - 4 log 2 = 0.227411 ; sum = 1.000000
+All exact checks passed.

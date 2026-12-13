@@ -1,0 +1,21 @@
+X=1e+08 theta=0.150 z=15.85  |I|=33333333  A=S|I|=4.40108e+07  max|W| on odd>=3: 2.84e-14
+--- brackets / A ---
+T=[P,P]      0.99800
+[F,F]        3.85891   (finite main term 3.96315, limit 4)
+[F,P]        1.96311   (finite main term 1.97788, limit 2)
+[P,F]        1.96364
+[E,E]        0.93016   ([E,E]-T = -0.06784)
+[Fmu,Fmu]    -0.00260   (exact check: (MM-FF+2FP+2PF)/4A = 0.99800)
+--- [E,E] by factor counts of (m, m-2), /A ---
+        m-2:   2        4        6       >=8
+m=2      1.0145  -0.0431   0.0000   0.0000
+m=4     -0.0426   0.0013   0.0000   0.0000
+m=6      0.0000   0.0000   0.0000   0.0000
+m=>=8    0.0000   0.0000   0.0000   0.0000
+--- [E,P] by class of m, /A:  2:1.0100 4:-0.0449 6:0.0000 >=8:0.0000   H+P 0.0000 H-P -0.0449
+--- [P,E] by class of m-2, /A: 2:1.0100 4:-0.0444 6:0.0000 >=8:0.0000  PH+ 0.0000 PH- -0.0444
+--- single-variable means on I: P 0.9999 F 1.9595 E2 1.0004 H -0.0408 |H| 0.0408
+    energies /(|I| L): P^2 0.9612  E2^2 0.6654  H^2 0.0245  (limits 1, 0.7726, <=0.2274)
+--- sign counts of W on I by factor count k (pos/zero/neg):  k=2:3007997/0/0  k=3:0/1261919/0  k=4:0/175/134693  k=5:0/1441/0
+--- parity model a=1-mu(m)mu(m-2), /A: T_a 0.00000 [F,F]_a 3.86152 [F,P]_a 1.93024 [P,F]_a 1.93128 [E,E]_a 0.00000
+    mean of mu(m)mu(m-2) over rough squarefree pairs: -0.00011  (pairs 1594596)
