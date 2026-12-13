@@ -146,7 +146,11 @@ $$
 
 So the semiprime pairs overshoot by about 92%, and a little over half of their mass has to be cancelled. Proving that the cancellation is *incomplete* is the whole problem.
 
-**Energy and absolute mass.** The 77.26% figure is correct, but it measures mean squares, and the bracket is a signed correlation that is a factor $L$ smaller. The absolute mass of the higher-factor terms **grows without bound** as $\theta\to0$, because the 6-, 8- and 10-factor terms carry large cancelling positive and negative parts:
+**Energy and absolute mass.** The 77.26% figure is correct, but it measures mean squares, and the bracket is a signed correlation that is a factor $L$ smaller.
+
+> **Correction (13 December, evening).** An earlier version of this section said that the absolute mass of the higher-factor terms grows without bound as $\theta\to0$. That was wrong. A proof sent from the user's GPT conversation shows that $\sum_k R^kA_k<\infty$ for $1\le R<\sqrt{9/8}$, where $A_k$ is the $\theta=0$ absolute mass on $k$-factor integers. I checked the proof step by step and found no gap: the radial reduction, the weighted Cauchy–Schwarz over factor counts, the Fourier formula, Fubini at each fixed $k$, the marked-coordinate bound and all three frequency regions. The table below is right but was misread: it is still climbing towards a finite limit.
+
+The 6-, 8- and 10-factor terms carry large cancelling positive and negative parts, so the absolute mass is much larger than the net mean. At positive $\theta$, truncated at $k\le12$:
 
 | $\theta$ | mean of $H$ | mean of $H^+$ | mean of $H^-$ | mean of $\lvert H\rvert$ |
 |---|---|---|---|---|
@@ -156,7 +160,15 @@ So the semiprime pairs overshoot by about 92%, and a little over half of their m
 | 0.005 | −0.371 | 0.296 | −0.667 | 0.964 |
 | 0.002 | −0.381 | 0.375 | −0.756 | 1.131 |
 
-(The table truncates at $k\le12$, so values at small $\theta$ are underestimates.) The reduction needs $\theta\to0$. Any estimate that treats the cross terms through $|H|$ therefore fails, and the sign cancellation *inside* $H$ is itself parity information. Even the semiprime-only statement $[E_2,E_2]\ge c\mathcal A$, which asks for infinitely many weighted pairs of rough semiprimes two apart, is killed by the same model.
+The $\theta=0$ limits, computed directly by [`src/abs_mass_limit.c`](src/abs_mass_limit.c) (Monte Carlo on the simplex; output in [`results/abs_mass_limit.txt`](results/abs_mass_limit.txt)), are:
+
+| $k$ | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+|---|---|---|---|---|---|---|---|---|---|
+| $A_k$ | 0.4773 | 0.3353 | 0.2606 | 0.2100 | 0.176 | 0.139 | 0.113 | 0.06 | 0.05 |
+
+The signed means add up to 1.00 within Monte Carlo noise, which is a check. Each step of 2 in $k$ shrinks $A_k$ by a factor of about 0.8, consistent with the proof. The sum over $k\ge4$ is $1.83$ through $k=20$, and the total is **about 2**. The large-$k$ entries are noisy, so a range of roughly 1.9 to 2.3 is safer. In the limit, then, the mean of $H$ is $-0.386$ while the mean of $|H|$ is about 2.0, with $H^+\approx0.8$ and $H^-\approx1.2$.
+
+The conclusion about method survives, for a quantitative reason rather than divergence. Bounding the cross terms through $|H|$ gives at best about $2\times1.386\times2.0\approx5.5\,\mathcal A$, even under the idealized independence heuristic with no sieve loss. That is set against a semiprime term of about $1.92\,\mathcal A$. So absolute-value estimates still cannot show that the semiprime contribution survives. The needed sign cancellation *inside* $H$ is parity information. Even the semiprime-only statement $[E_2,E_2]\ge c\mathcal A$, which asks for infinitely many weighted pairs of rough semiprimes two apart, is killed by the same model.
 
 ## 6. Ways to continue
 
@@ -176,7 +188,7 @@ None of these leads to a full proof on present knowledge, and I don't know of an
 
    A first, honest milestone is to work out how that paper's error term depends on the coefficients of the forms. Expect a power-of-log saving for fixed forms, which is nowhere near enough. Next would be Chowla on pairs of $X^\theta$-rough integers. A recent AI-assisted and unrefereed note (L. Wang, Zenodo, October 2026) argues that known mechanisms reach only roughness $\exp(O(\sqrt{\log X}))$. Treat this direction as being as hard as the conjecture itself.
 4. **Calibration tests that the parity barrier does not block.**
-   * **(a) Upper bound.** From $T=2\mathcal A-[E,P]$, an upper sieve on $[H^-,P]$ with level $X^{4/7}$ loses roughly a factor $3.5$. That gives about $T\le(2+3.5\,\mathbb E H^-)\mathcal A$ plus the reduction's error, and $\mathbb E H^-$ runs from 0.34 to 0.76 across the table above. The crude version therefore sits near or above the record 3.23. Beating the record would need Chen-type lower bounds for $[E_2,P]$ and an explicit constant in $O(X\delta^{1/2})$. It is a well-posed optimisation problem, and it would check the machinery against known constants.
+   * **(a) Upper bound.** From $T=2\mathcal A-[E,P]$, an upper sieve on $[H^-,P]$ with level $X^{4/7}$ loses roughly a factor $3.5$. That gives about $T\le(2+3.5\,\mathbb E H^-)\mathcal A$ plus the reduction's error, and $\mathbb E H^-$ runs from 0.34 to 0.76 across the table above, rising to about 1.2 as $\theta\to0$. The crude version therefore sits near or above the record 3.23. Beating the record would need Chen-type lower bounds for $[E_2,P]$ and an explicit constant in $O(X\delta^{1/2})$. It is a well-posed optimisation problem, and it would check the machinery against known constants.
    * **(b) Averaging over the shift.** Averaging over $h\le H$ should reproduce the known averaged Hardy–Littlewood results of Matomäki–Radziwiłł–Tao.
    * **(c) Function fields.** The $\mathbb F_q[T]$ analogue, where twin primes are known for suitable $q$ (Sawin–Shusterman), is a laboratory for seeing which input breaks parity there.
 

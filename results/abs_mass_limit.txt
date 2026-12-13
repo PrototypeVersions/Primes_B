@@ -1,0 +1,13 @@
+# theta=0 limits, Monte Carlo (Dirichlet(1/2) importance sampling). Columns: k, samples, A_k (absolute), standard error, M_k (signed).
+# run: abs_mass_limit 2 10 4e9
+k= 2 N=1000000000  A_k=1.38628  (se 0.00003)   M_k=+1.38628
+k= 4 N=250000000  A_k=0.47729  (se 0.00006)   M_k=-0.47729
+k= 6 N= 62500000  A_k=0.33534  (se 0.00009)   M_k=+0.10363
+k= 8 N= 15625000  A_k=0.26055  (se 0.00024)   M_k=-0.01373
+k=10 N=  3906250  A_k=0.20997  (se 0.00086)   M_k=+0.00239
+# run: abs_mass_limit 12 16 1.6e10 and abs_mass_limit 18 20 1.6e10
+k=12 N=  3906250  A_k=0.17607  (se 0.00444)   M_k=+0.00164
+k=14 N=   976562  A_k=0.13893  (se 0.00615)   M_k=+0.00288
+k=16 N=   244140  A_k=0.11292  (se 0.01171)   M_k=-0.00625
+k=18 N=    61035  A_k=0.06214  (se 0.00977)   M_k=+0.00950
+k=20 N=    20000  A_k=0.05484  (se 0.02783)   M_k=-0.03024
