@@ -1,0 +1,436 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[The square-root Selberg weight]{The square-root Selberg weight:\\ a box-spline formula, its signs, and its mean values}
+
+\author{Blake A. Myers}
+\address{Independent researcher, Dallas, Texas, USA}
+\urladdr{https://sites.google.com/view/blake-a-myers/home}
+\thanks{ORCID: 0009-0003-6604-4030.}
+
+\date{Draft of 13 December 2026}
+
+\subjclass[2020]{11N25, 11N36, 11N37, 41A15}
+\keywords{Selberg sieve weights, truncated von Mangoldt function, box splines, number of prime factors, parity}
+
+\begin{document}
+
+\begin{abstract}
+For an integer $n>1$ let $W(n)=\sum_{d\mid n,\ d^2<n}\mu(d)\log(n/d^2)$. This is twice Selberg's truncated von Mangoldt function $\Lambda_R(n)$ evaluated at the variable level $R=\sqrt n$. For squarefree $n$ with $k\ge2$ prime factors we show that $W(n)=2G_n^{(k-2)}(\tfrac12\log n)$, where $G_n$ is a box spline: up to a constant factor, it is the density of a sum of independent uniform random variables on the intervals $[0,\log p]$, $p\mid n$. This gives the sign of $W$ completely. It is $\log p$ for primes, positive for products of two primes, zero for odd factor counts at least three, and nonpositive for four factors, by log-concavity, with an explicit formula. For every even factor count $k\ge6$ both signs occur, and we give explicit two-scale configurations. Using a Fourier representation, we compute the mean of $W$ over integers with $k$ prime factors, all large, in the limit where the roughness threshold tends to zero. On products of two primes it equals $2\log 2$; for even $k$ it is an explicit integral of $\varphi^k/\sin^2\varphi$. The means over all composite factor counts sum to exactly $1$, and so do the corresponding second moments. Finally, the total absolute mass of $W$ over composite integers is finite, with geometric decay in the factor count.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Selberg's truncated von Mangoldt function
+\[
+\Lambda_R(n)=\sum_{\substack{d\mid n\\ d\le R}}\mu(d)\log\frac{R}{d}
+\]
+is the basic weight of the $\Lambda^2$ sieve and of its many descendants \cite{FI,GY,Graham}. This note studies the case in which the level depends on $n$ itself, $R=\sqrt n$. Put
+\begin{equation}\label{eq:W}
+W(n)\;=\;\sum_{\substack{d\mid n\\ d^2<n}}\mu(d)\log\frac{n}{d^2}\;=\;2\Lambda_{\sqrt n}(n)\qquad(n>1).
+\end{equation}
+The value $R=\sqrt n$ is the point of symmetry of the divisor lattice of $n$. Pairing $d$ with $n/d$ shows (Proposition~\ref{prop:reflection}) that on squarefree $n$ the function $W$ coincides with $\Lambda$ when $\mu(n)=-1$. When $\mu(n)=+1$ it is left undetermined. Thus $W$ vanishes on squarefree integers with an odd number $k\ge3$ of prime factors, and all of its arithmetic content beyond the primes sits on even factor counts. This observation appears, in different notation, in a recent reformulation of the twin prime problem by a correlation of $W$ restricted to even-factor composites \cite{BealeA}. There the question arose of what the signs and sizes of $W$ on such composites actually are. This note answers that question. It makes no claim about twin primes; see Section~\ref{sec:context}.
+
+Throughout, $n=p_1\cdots p_k$ is squarefree with $p_1<\dots<p_k$. Write $a_i=\log p_i$, $T=\log n$, and $a_S=\sum_{i\in S}a_i$ for $S\subseteq\{1,\dots,k\}$. Granville, Koukoulopoulos and Maynard \cite[(1.7)]{GKM} write smoothed Selberg weights as finite differences of the smoothing function along the logarithms of the prime factors. Our first result reads the finite difference at $R=\sqrt n$ as a derivative of a probability density.
+
+\begin{theorem}[Box-spline formula]\label{thm:boxspline}
+Let $n$ be squarefree with $k\ge2$ prime factors and let
+\[
+G_n(s)=\frac{1}{(k-1)!}\sum_{S\subseteq\{1,\dots,k\}}(-1)^{|S|}(s-a_S)_+^{\,k-1}\qquad(s\in\R).
+\]
+Then $G_n=\bigl(\prod_i a_i\bigr)f_n$, where $f_n$ is the density of $U_1+\dots+U_k$ for independent $U_i$ uniform on $[0,a_i]$. Moreover $G_n\in C^{k-2}(\R)$ and
+\[
+W(n)=2\,G_n^{(k-2)}\!\left(\tfrac12\log n\right).
+\]
+\end{theorem}
+
+Box splines of this kind go back to Curry and Schoenberg \cite{CS}. The density $f_n$ is symmetric about $T/2$ and log-concave. This gives the sign of $W$ almost at once.
+
+\begin{theorem}[Signs]\label{thm:signs}
+Let $n=p_1\cdots p_k$ be squarefree, $p_1<\dots<p_k$.
+\begin{enumerate}
+\item[(a)] $W(p)=\log p$ and $W(p_1p_2)=2\log p_1>0$.
+\item[(b)] If $k\ge3$ is odd then $W(n)=0$.
+\item[(c)] If $k\ge3$ and $p_k>\sqrt n$ then $W(n)=0$.
+\item[(d)] If $k=4$ then
+\[
+W(n)=\begin{cases}-2\min\bigl(2\log p_1,\ \log(n/p_4^2)\bigr)&\text{if }p_4<\sqrt n,\\ 0&\text{if }p_4>\sqrt n.\end{cases}
+\]
+In particular $W(n)\le0$, with equality exactly when $p_4>\sqrt n$.
+\item[(e)] For every even $k\ge6$ there are squarefree $n$ with $k$ prime factors and $W(n)>0$, and others with $W(n)<0$. The least squarefree $n$ with six prime factors is $30030$, and $W(30030)>0$. The least one with $W(n)<0$ is $182490=2\cdot3\cdot5\cdot7\cdot11\cdot79$.
+\end{enumerate}
+\end{theorem}
+
+Part (e) rests on an exact evaluation at two-scale configurations (Proposition~\ref{prop:twoscale}). With $k-1$ prime factors of size $P$ and one of size $P^{a}$, the sign of $W$ is $(-1)^{j+1}$, where $a=2j-k+1$.
+
+For the mean values, fix $0<\theta<1/2$. For $k\ge1$ consider the squarefree $n\le X$ with exactly $k$ prime factors, all larger than $X^\theta$. Let $m_k(\theta)$ be the limiting mean of $W$ over $n\le X$ restricted to this set, and $e_k(\theta)$ the limiting mean of $W^2/\log X$ (Definition~\ref{def:means}). The limits $m_k(0)$, $e_k(0)$ as $\theta\to0$ exist (Lemma~\ref{lem:L1}). Trivially $m_1(0)=e_1(0)=1$ by the prime number theorem.
+
+\begin{theorem}[Means and energies by factor count]\label{thm:means}
+\leavevmode
+\begin{enumerate}
+\item[(a)] $m_2(\theta)=2\log(2(1-\theta))$ and $e_2(\theta)=4\log2-2+4\theta+4\log(1-\theta)$. In particular $m_2(0)=2\log2$ and $e_2(0)=4\log2-2$.
+\item[(b)] $m_k(0)=e_k(0)=0$ for odd $k\ge3$. For even $k\ge2$,
+\[
+m_k(0)=\frac{(-1)^{k/2+1}}{\pi}\,\frac{2^k}{k!}\int_0^{\pi/2}\frac{\varphi^k}{\sin^2\varphi}\,d\varphi,
+\qquad
+e_k(0)=\frac{1}{\pi^2k!}\int_0^\infty\!\!\int_0^\infty H(u,v)^k\,\frac{du\,dv}{u^2v^2},
+\]
+where $H(u,v)=\log\frac{1+(u+v)^2}{1+(u-v)^2}$.
+\item[(c)] For all complex $z$,
+\[
+\sum_{k\ge2}m_k(0)z^k=\frac1\pi\int_0^{\pi/2}\frac{1-\cos(2z\varphi)}{\sin^2\varphi}\,d\varphi=:F(z).
+\]
+This function is entire and satisfies $F(z)=z$ for every positive integer $z$. In particular $\sum_{k\ge2}m_k(0)=1$.
+\item[(d)] $\sum_{k\ge2}e_k(0)=1$.
+\end{enumerate}
+\end{theorem}
+
+So in the limit the composite part of $W$ carries mean $1$ and energy $1$ per integer, exactly as the prime part does. Products of two primes carry mean $2\log2\approx1.386$. The remaining factor counts therefore carry a net mean $1-2\log2\approx-0.386$. Their absolute mass is much larger but still finite.
+
+\begin{theorem}[Absolute mass]\label{thm:abs}
+Let $A_k$ be the limiting mean of $|W|$ over $k$-factor integers as above, with $\theta\to0$ (Definition~\ref{def:means}). For every $1\le R<\sqrt{9/8}$,
+\[
+\sum_{k\ge2}R^kA_k<\infty .
+\]
+\end{theorem}
+
+Numerically $A_4=0.4773$, $A_6=0.3353$, $A_8=0.2606$, $A_{10}=0.210$, and $\sum_{k\ge4}A_k\approx2$ (Section~\ref{sec:numerics}).
+
+\section{The reflection identity}
+
+\begin{proposition}\label{prop:reflection}
+For squarefree $n>1$,
+\[
+\bigl(1-\mu(n)\bigr)W(n)=2\Lambda(n).
+\]
+In particular $W(p)=\log p$ for primes $p$, and $W(n)=0$ when $n$ has an odd number $k\ge3$ of prime factors.
+\end{proposition}
+
+\begin{proof}
+Since $n>1$, $\sum_{d\mid n}\mu(d)=0$ and $\sum_{d\mid n}\mu(d)\log d=-\Lambda(n)$. Hence $\sum_{d\mid n}\mu(d)\log(n/d^2)=2\Lambda(n)$. No divisor satisfies $d^2=n$, since $n$ is squarefree and $n>1$. Split the sum into $d<\sqrt n$, which gives $W(n)$, and $d>\sqrt n$. In the second part substitute $d=n/e$. Then $\mu(d)=\mu(n)\mu(e)$ and $\log(n/d^2)=-\log(n/e^2)$, so the second part equals $-\mu(n)W(n)$.
+\end{proof}
+
+The identity is a form of the switching principle. When $\mu(n)=+1$ it carries no information, and Section~\ref{sec:signs} shows that $W$ is then genuinely two-signed.
+
+\section{The box-spline formula}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boxspline}]
+For $m\ge0$ and $c\in\R$ write $\tau_{m,c}(s)=(s-c)_+^m/m!$, with $(x)_+^0=\mathbf 1_{x>0}$. For $a>0$, direct integration gives
+\[
+\int_0^a\tau_{m,c}(s-u)\,du=\tau_{m+1,c}(s)-\tau_{m+1,c+a}(s).
+\]
+The density of $U_1$ is $a_1^{-1}(\tau_{0,0}-\tau_{0,a_1})$, and adding an independent $U_i$ convolves with $a_i^{-1}\mathbf 1_{[0,a_i]}$. By induction,
+\[
+f_n=\Bigl(\prod_i a_i\Bigr)^{-1}\sum_S(-1)^{|S|}\tau_{k-1,a_S},
+\]
+which is the first claim. Each $\tau_{k-1,c}$ lies in $C^{k-2}$ and has $(k-2)$-th derivative $(s-c)_+$. Hence
+\begin{equation}\label{eq:Gderiv}
+G_n^{(k-2)}(s)=\sum_S(-1)^{|S|}(s-a_S)_+ .
+\end{equation}
+Finally, a squarefree divisor $d\mid n$ is $d=\prod_{i\in S}p_i$ for a unique $S$, with $\mu(d)=(-1)^{|S|}$ and $\log(n/d^2)=T-2a_S$. The condition $d^2<n$ is $a_S<T/2$. Therefore
+\[
+W(n)=\sum_{S:\,a_S<T/2}(-1)^{|S|}(T-2a_S)=2\sum_S(-1)^{|S|}\Bigl(\frac T2-a_S\Bigr)_+=2G_n^{(k-2)}(T/2).\qedhere
+\]
+\end{proof}
+
+For $x\in(0,\infty)^k$ define the continuous function
+\begin{equation}\label{eq:wk}
+w_k(x)=\sum_{S}(-1)^{|S|}\bigl(x_{S^c}-x_S\bigr)_+=\sum_{\epsilon\in\{\pm1\}^k}\Bigl(\prod_i\epsilon_i\Bigr)\Bigl(\sum_i\epsilon_ix_i\Bigr)_+ ,
+\end{equation}
+which is homogeneous of degree one. Then $W(n)=w_k(a_1,\dots,a_k)$.
+
+\begin{lemma}\label{lem:G}
+Let $n$ be squarefree with $k\ge2$ prime factors.
+\begin{enumerate}
+\item[(i)] $G_n$ is supported on $[0,T]$, positive on $(0,T)$, and $G_n(T-s)=G_n(s)$.
+\item[(ii)] $G_n$ is log-concave on $(0,T)$.
+\item[(iii)] If $a_k>T/2$ then $G_n$ is constant on $[T-a_k,\,a_k]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The map $U_i\mapsto a_i-U_i$ preserves the joint law and sends the sum $s$ to $T-s$. (ii) Uniform densities are log-concave, and convolutions of log-concave densities are log-concave \cite{Prekopa}. (iii) Let $V=\sum_{i<k}U_i\in[0,T-a_k]$. For $s\in[T-a_k,a_k]$ the window $[s-a_k,s]$ contains $[0,T-a_k]$. Hence $f_n(s)=a_k^{-1}\Pr(s-a_k\le V\le s)=a_k^{-1}$.
+\end{proof}
+
+\section{Signs}\label{sec:signs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:signs}(a)--(d)]
+(a) For $k=1$ only $d=1$ contributes. For $k=2$ the divisors below $\sqrt n$ are $1$ and $p_1$, so $W(n)=T-(T-2a_1)=2a_1$.
+
+(b) This follows from Proposition~\ref{prop:reflection}. It also follows from Theorem~\ref{thm:boxspline}: by Lemma~\ref{lem:G}(i) an odd-order derivative of $G_n$ vanishes at the centre $T/2$, and $k-2\ge1$ is odd.
+
+(c) Since $a_k>T/2>T-a_k$, the point $T/2$ is interior to the interval of Lemma~\ref{lem:G}(iii). There every derivative of order $\ge1$ vanishes, and $k-2\ge1$.
+
+(d) For $k=4$, $G_n\in C^2$ is symmetric and log-concave, hence unimodal with mode $T/2$. So $G_n''(T/2)\le0$ and $W(n)\le0$. For the explicit value, the case $a_4>T/2$ is (c), and $a_4=T/2$ is impossible. Assume $a_4<T/2$. Then every singleton lies below $T/2$, every triple lies above (its complement is a singleton), and exactly one member of each complementary pair of pairs lies below $T/2$. The three complementary pairs are $\{1,2\}|\{3,4\}$, $\{1,3\}|\{2,4\}$ and $\{1,4\}|\{2,3\}$, and the first member of each of the first two is the smaller. With $D=a_2+a_3-a_1-a_4$,
+\[
+W(n)=T-2T+(T-2a_1-2a_2)+(T-2a_1-2a_3)+|D| = -D-4a_1+|D|.
+\]
+If $D\ge0$ this is $-4a_1$. If $D<0$ it is $-2(a_1+a_2+a_3-a_4)=-2(T-2a_4)$. Since $D\ge0$ holds exactly when $2a_1\le T-2a_4$, we get $W(n)=-2\min(2a_1,T-2a_4)$.
+\end{proof}
+
+For part (e) we evaluate $w_k$ exactly at two-scale points.
+
+\begin{proposition}\label{prop:twoscale}
+Let $k\ge4$ be even and $j$ an integer with $\frac{k-1}2<j<k-1$. Put $a=2j-k+1$ and $t=(1,\dots,1,a)\in\R^k$. Then
+\[
+w_k(t)=4(-1)^{j+1}\binom{k-3}{j-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\Phi_x(s)=\sum_S(-1)^{|S|}(s-x_S)_+$, so that $w_k(x)=2\Phi_x\bigl(\tfrac12\sum x_i\bigr)$ by \eqref{eq:Gderiv}. Splitting the subsets according to whether they contain the last coordinate gives $\Phi_t(s)=\Phi_{t'}(s)-\Phi_{t'}(s-a)$, where $t'=(1,\dots,1)\in\R^{k-1}$. For integers $s\ge0$,
+\[
+\Phi_{t'}(s)=\sum_i(-1)^i\binom{k-1}{i}(s-i)_+ .
+\]
+This is the coefficient of $z^s$ in $(1-z)^{k-1}\cdot z(1-z)^{-2}=z(1-z)^{k-3}$, namely $(-1)^{s-1}\binom{k-3}{s-1}$. Here $\sum t_i=2j$, so
+\[
+w_k(t)=2\bigl(\Phi_{t'}(j)-\Phi_{t'}(k-1-j)\bigr)
+=2\Bigl((-1)^{j-1}\tbinom{k-3}{j-1}-(-1)^{k-2-j}\tbinom{k-3}{k-2-j}\Bigr),
+\]
+which equals $4(-1)^{j+1}\binom{k-3}{j-1}$ because $k$ is even.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:signs}(e)]
+For even $k\ge6$ the open interval $(\frac{k-1}2,k-1)$ contains both $k/2$ and $k/2+1$. Proposition~\ref{prop:twoscale} therefore gives points $t^\pm$ with $\pm w_k(t^\pm)>0$. Since $w_k$ is continuous and homogeneous, there is $\eta>0$ such that $\sgn w_k(x)=\sgn w_k(t^\pm)$ whenever $\|x/\lambda-t^\pm\|_\infty<\eta$ for some $\lambda>0$.
+
+By the prime number theorem, for large $P$ choose distinct primes $p_1,\dots,p_{k-1}\in(P,2P]$ and a further prime $q\in(P^{a},2P^{a}]$, distinct from them. Then $\log p_i/\log P=1+O(1/\log P)$ and $\log q/\log P=a+O(1/\log P)$. For $n=p_1\cdots p_{k-1}q$ we get $\sgn W(n)=\sgn w_k(t^\pm)$ once $P$ is large. The two explicit examples were found by exhaustive computation, in exact integer arithmetic, over all squarefree $n\le3\cdot10^5$; see Section~\ref{sec:numerics}.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:twoscale} with $k=4$ allows only $j=2$ and gives $w_4=-4$, consistent with (d). When all $k$ coordinates are equal (the case $a=1$, $j=k/2$), the sign is $(-1)^{k/2+1}$: positive for $k\equiv2\pmod 4$ and negative for $k\equiv0\pmod4$. So the ``semiprime-like'' positivity does not persist, but it is not simply reversed either.
+\end{remark}
+
+\section{Means and energies by factor count}
+
+\begin{definition}\label{def:means}
+For $k\ge1$ and $0<\theta<1/2$ let $\mathcal N_k(X,\theta)$ be the set of squarefree $n\le X$ with exactly $k$ prime factors, all exceeding $X^\theta$. Define
+\begin{gather*}
+m_k(\theta)=\lim_{X\to\infty}\frac1X\!\!\sum_{n\in\mathcal N_k(X,\theta)}\!\!W(n),\qquad
+A_k(\theta)=\lim_{X\to\infty}\frac1X\!\!\sum_{n\in\mathcal N_k(X,\theta)}\!\!|W(n)|,\\
+e_k(\theta)=\lim_{X\to\infty}\frac1{X\log X}\!\!\sum_{n\in\mathcal N_k(X,\theta)}\!\!W(n)^2,
+\end{gather*}
+and $m_k(0)$, $e_k(0)$, $A_k=A_k(0)$ for the limits as $\theta\to0$.
+\end{definition}
+
+Let $\Delta_k(\theta)=\{t\in(\theta,1)^k:\ \sum t_i=1\}$ with the measure $d\sigma=dt_1\cdots dt_{k-1}$.
+
+\begin{lemma}\label{lem:simplex}
+For each $k\ge1$ and $0<\theta<1/2$ the limits in Definition~\ref{def:means} exist and equal
+\[
+m_k(\theta)=\frac1{k!}\int_{\Delta_k(\theta)}\frac{w_k(t)}{t_1\cdots t_k}\,d\sigma,\quad
+e_k(\theta)=\frac1{k!}\int_{\Delta_k(\theta)}\frac{w_k(t)^2}{t_1\cdots t_k}\,d\sigma,\quad
+A_k(\theta)=\frac1{k!}\int_{\Delta_k(\theta)}\frac{|w_k(t)|}{t_1\cdots t_k}\,d\sigma .
+\]
+\end{lemma}
+
+\begin{proof}[Sketch]
+This is the standard asymptotic for integers with a fixed number of large prime factors. For a continuous function $g$ on the closure of $\Delta_k(\theta)$,
+\[
+\sum_{n\in\mathcal N_k(X,\theta)}g\Bigl(\frac{\log p_1}{\log n},\dots,\frac{\log p_k}{\log n}\Bigr)=\frac{X}{\log X}\Bigl(\frac1{k!}\int_{\Delta_k(\theta)}\frac{g(t)\,d\sigma}{t_1\cdots t_k}+o(1)\Bigr).
+\]
+This follows by induction on $k$ from the prime number theorem and partial summation, summing first over the largest prime. Repeated primes contribute $O(X^{1-\theta})$, and the condition $p_i>X^\theta$ differs from $\log p_i>\theta\log n$ only on a set of $n$ of vanishing relative density. Apply this with $g=w_k$, $w_k^2$ and $|w_k|$. Use $W(n)=\log n\cdot w_k(\log p_i/\log n)$ by homogeneity, and $\log n=\log X+O(1)$ for all but $o(X)$ integers $n\le X$.
+\end{proof}
+
+Let $\mu_k$ be the measure $\prod_{i=1}^k e^{-x_i}\,dx_i/x_i$ on $(0,\infty)^k$.
+
+\begin{lemma}[Orthant form]\label{lem:orthant}
+If $\phi$ is a nonnegative or $\mu_k$-integrable function on $(0,\infty)^k$, homogeneous of degree $1$ or $2$, then
+\[
+\int_{\Delta_k(0)}\frac{\phi(t)}{t_1\cdots t_k}\,d\sigma=\int_{(0,\infty)^k}\phi\,d\mu_k .
+\]
+\end{lemma}
+
+\begin{proof}
+Substitute $x=rt$ with $r>0$ and $t\in\Delta_k(0)$, so that $dx=r^{k-1}\,dr\,d\sigma$. The integrand becomes $r^{\deg\phi}\cdot r^{k-1}\cdot r^{-k}e^{-r}\,\phi(t)/\prod t_i$, and $\int_0^\infty r^{\deg\phi-1}e^{-r}\,dr=1$ for $\deg\phi\in\{1,2\}$.
+\end{proof}
+
+\begin{lemma}[Fourier form]\label{lem:fourier}
+For even $k\ge2$ and $x\in(0,\infty)^k$,
+\[
+w_k(x)=\frac{(-1)^{k/2+1}}{\pi}\int_0^\infty\prod_{j=1}^k2\sin(ux_j)\,\frac{du}{u^2},
+\]
+and $w_k\equiv0$ for odd $k\ge3$. Moreover $\int|w_k|\,d\mu_k<\infty$ for every $k\ge2$.
+\end{lemma}
+
+\begin{proof}
+Write $y_+=\frac12(y+|y|)$. For $k\ge2$ we have $\sum_\epsilon\prod\epsilon_i\cdot\sum_i\epsilon_ix_i=0$, so $w_k=\frac12\sum_\epsilon\prod\epsilon_i\,|\sum\epsilon_ix_i|$. Insert $|y|=\frac2\pi\int_0^\infty(1-\cos uy)\,du/u^2$ and use $\sum_\epsilon\prod\epsilon_i=0$ together with
+\[
+\sum_\epsilon\prod_i\epsilon_i\cos\Bigl(u\sum_i\epsilon_ix_i\Bigr)=\operatorname{Re}\prod_j\bigl(e^{iux_j}-e^{-iux_j}\bigr)=\operatorname{Re}\Bigl((2i)^k\prod_j\sin(ux_j)\Bigr).
+\]
+This vanishes for odd $k$ and equals $(-1)^{k/2}\prod_j2\sin(ux_j)$ for even $k$. For integrability, $|w_k(x)|\le\pi^{-1}\int_0^\infty\prod_j|2\sin(ux_j)|\,du/u^2$, and
+\[
+B(u):=\int_0^\infty|2\sin(ux)|\,e^{-x}\frac{dx}{x}\le\min\bigl(2u,\ 4+2\log^+u\bigr).
+\]
+Indeed $|\sin y|\le\min(|y|,1)$ and $\int_{1/u}^\infty e^{-x}dx/x\le1+\log u$ for $u\ge1$. By Tonelli, $\int|w_k|\,d\mu_k\le\pi^{-1}\int_0^\infty B(u)^k\,du/u^2<\infty$ for $k\ge2$.
+\end{proof}
+
+\begin{lemma}\label{lem:L1}
+For $k\ge2$, $\int_{\Delta_k(0)}|w_k|/\prod t_i\,d\sigma<\infty$ and $\int_{\Delta_k(0)}w_k^2/\prod t_i\,d\sigma<\infty$. Consequently $m_k(\theta)\to m_k(0)$, $e_k(\theta)\to e_k(0)$ and $A_k(\theta)\uparrow A_k$ as $\theta\downarrow0$, the limits being the integrals over $\Delta_k(0)$.
+\end{lemma}
+
+\begin{proof}
+The first bound is Lemmas~\ref{lem:orthant} and~\ref{lem:fourier}. For the second, $w_k$ is bounded on $\Delta_k(0)$: there are $2^k$ terms, each at most $1$. Dominated and monotone convergence then give the limits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:means}]
+(a) For $k=2$, $w_2(t)=2\min(t_1,t_2)$, so
+\[
+m_2(\theta)=\tfrac12\int_\theta^{1-\theta}\frac{2\min(t,1-t)}{t(1-t)}\,dt=\int_\theta^{1/2}\frac{2\,dt}{1-t}=2\log\bigl(2(1-\theta)\bigr),
+\]
+and $e_2(\theta)=4\int_\theta^{1/2}t\,dt/(1-t)$, which gives the stated value.
+
+(b) Combine Lemmas~\ref{lem:simplex}, \ref{lem:orthant}, \ref{lem:L1} and~\ref{lem:fourier}. Fubini is justified by the Tonelli bound in Lemma~\ref{lem:fourier}. With $\int_0^\infty2\sin(ux)e^{-x}dx/x=2\arctan u$ we obtain
+\[
+m_k(0)=\frac{(-1)^{k/2+1}}{\pi\,k!}\int_0^\infty(2\arctan u)^k\frac{du}{u^2},
+\]
+and the substitution $u=\tan\varphi$, with $du/u^2=d\varphi/\sin^2\varphi$, gives the formula.
+
+For $e_k(0)$, square the Fourier representation and integrate coordinatewise. The coordinate integral is
+\[
+\int_0^\infty4\sin(ux)\sin(vx)e^{-x}\frac{dx}{x}=H(u,v),
+\]
+by the Frullani-type formula $\int_0^\infty(\cos\alpha x-\cos\beta x)e^{-x}dx/x=\frac12\log\frac{1+\beta^2}{1+\alpha^2}$. Absolute convergence holds because the coordinate integral of $|4\sin(ux)\sin(vx)|e^{-x}/x$ is at most \[4\min\bigl(uv,\ \min(u,v),\ 2+\log^+\min(u,v)\bigr).\] Raised to the power $k\ge2$ and divided by $u^2v^2$, this is integrable over each of the regions $u,v\le1$, $\min(u,v)\le1\le\max(u,v)$ and $u,v\ge1$.
+
+(c) Since $\sum_{k\ge2}(2|z|\varphi)^k/k!\le2|z|^2\varphi^2e^{2|z|\varphi}$ and $\varphi^2/\sin^2\varphi$ is bounded on $(0,\pi/2]$, we may sum under the integral. The even-$k$ series is $\sum_{k\ge2,\ k\text{ even}}(-1)^{k/2+1}(2z\varphi)^k/k!=1-\cos2z\varphi$, so the sum equals $F(z)$, an entire function of $z$. For a positive integer $z$, integration by parts gives
+\[
+F(z)=\frac{2z}{\pi}\int_0^{\pi/2}\cot\varphi\,\sin(2z\varphi)\,d\varphi
+=\frac{2z}{\pi}\int_0^{\pi/2}\cos\varphi\sum_{i=1}^{z}2\cos\bigl((2i-1)\varphi\bigr)\,d\varphi=\frac{2z}{\pi}\cdot\frac\pi2=z,
+\]
+since $\int_0^{\pi/2}\cos\varphi\cos((2i-1)\varphi)\,d\varphi$ equals $\pi/4$ for $i=1$ and $0$ for $i\ge2$.
+
+(d) All terms are nonnegative, so $\sum_{k\ge2}e_k(0)=\pi^{-2}\iint(\cosh H-1)\,du\,dv/(u^2v^2)$, the sum running over even $k$. With $e^H=\frac{1+(u+v)^2}{1+(u-v)^2}$ one computes
+\[
+\cosh H-1=\frac{(e^H-1)^2}{2e^H}=\frac{8u^2v^2}{(1+(u-v)^2)(1+(u+v)^2)} .
+\]
+Substitute $\alpha=u-v$, $\beta=u+v$, so that $du\,dv=\frac12d\alpha\,d\beta$ and the region is $\beta>|\alpha|$. The integrand $((1+\alpha^2)(1+\beta^2))^{-1}$ is invariant under $\alpha\leftrightarrow\beta$ and under sign changes. These symmetries permute the four cones $\pm\beta>|\alpha|$, $\pm\alpha>|\beta|$, so each cone carries a quarter of $\iint_{\R^2}=\pi^2$. Hence $\sum_{k\ge2}e_k(0)=\pi^{-2}\cdot4\cdot\pi^2/4=1$.
+\end{proof}
+
+\begin{remark}
+Parts (c) and (d) fit the expected asymptotics \[\sum_{n\le x}\Lambda_{\sqrt n}(n)\sim x,\qquad\sum_{n\le x}\Lambda_{\sqrt n}(n)^2\sim\tfrac12x\log x;\] compare Graham's evaluation of $\sum_{n\le N}\Lambda_R(n)^2$ at fixed $R$ \cite{Graham}. Those asymptotics would give total mean $2$ and total energy $2$ for $W$, split equally between primes and composites. Our proofs do not use them, and we do not claim that the iterated limits commute with the full sums.
+\end{remark}
+
+\section{Absolute mass}
+
+The following argument was first produced in a session with an AI system (see the Acknowledgments). It is reproduced here with the verification details made explicit.
+
+\begin{proof}[Proof of Theorem~\ref{thm:abs}]
+By Lemmas~\ref{lem:simplex}, \ref{lem:orthant} and~\ref{lem:L1}, $k!A_k=\int|w_k|\,d\mu_k$. Let $m(x)=\min_ix_i$ and fix $s=3/4$, $z=R^2/s$ and $\beta$ with $z<\beta<3/2$; this is possible because $R^2<9/8$. By Cauchy--Schwarz over $k$ and $x$ jointly,
+\[
+\Bigl(\sum_{k\ge2}R^kA_k\Bigr)^2\le UV,\qquad
+U=\sum_{k\ge2}\frac{s^k}{k!}\int m^{-\beta}w_k^2\,d\mu_k,\quad
+V=\sum_{k\ge2}\frac{z^k}{k!}\int m^{\beta}\,d\mu_k .
+\]
+
+\emph{Bound for $V$.} Choose the coordinate attaining the minimum and let the others range over $(x,\infty)$. With $E_1(x)=\int_x^\infty e^{-t}dt/t=\log(1/x)+O(1)$ as $x\to0$,
+\[
+V\le z\int_0^\infty x^{\beta-1}e^{-x}\exp\bigl(zE_1(x)\bigr)\,dx<\infty,
+\]
+since the integrand is $O(x^{\beta-1-z})$ near $0$ and $\beta>z$.
+
+\emph{Bound for $U$.} Only even $k$ contribute. Use $m^{-\beta}\le\sum_ix_i^{-\beta}$ and symmetry to mark one coordinate, at the cost of a factor $k$. Expand $w_k^2$ by Lemma~\ref{lem:fourier} as a double integral in $u,v$. The interchange with the $x$-integrals is justified for each fixed $k$ by absolute convergence: unmarked coordinates are bounded as in the proof of Theorem~\ref{thm:means}(b), and the marked one is bounded below. Integrating the $k-1$ unmarked coordinates exactly gives $H(u,v)^{k-1}\ge0$. For the marked coordinate, Cauchy--Schwarz and scaling give
+\[
+\Bigl|\int_0^\infty4\sin(ux)\sin(vx)e^{-x}\frac{dx}{x^{1+\beta}}\Bigr|\le C_\beta(uv)^{\beta/2},
+\qquad C_\beta=4\int_0^\infty\frac{\sin^2y}{y^{1+\beta}}dy<\infty\ (0<\beta<2).
+\]
+Summing $k\,s^k/k!\cdot H^{k-1}$ over even $k\ge2$ gives $s\sinh(sH)$, hence
+\[
+U\le\frac{C_\beta}{\pi^2}\int_0^\infty\!\!\int_0^\infty(uv)^{\beta/2-2}\,s\sinh\bigl(sH(u,v)\bigr)\,du\,dv .
+\]
+By symmetry take $v\le u$ and split into three regions.
+\begin{itemize}
+\item \emph{$u\le1$.} Here $H\le\frac{4uv}{1+(u-v)^2}\le4uv$, so $\sinh(sH)\ll uv$, and $(uv)^{\beta/2-1}$ is integrable.
+\item \emph{$u\ge1$, $v\le u/2$.} Here $H\le4uv/(1+u^2/4)\le16v/u\le8$, so $\sinh(sH)\ll v/u$. Integrating over $v$ leaves $O(u^{\beta-3})$, which is integrable since $\beta<2$.
+\item \emph{$u\ge1$, $u/2<v\le u$.} Here $\sinh(sH)\le e^{sH}\le(1+4u^2)^s(1+(u-v)^2)^{-s}$. Since $2s>1$, the $v$-integral of the last factor is bounded, leaving $\int_1^\infty u^{\beta-4+2s}\,du<\infty$ because $\beta<3-2s=3/2$.
+\end{itemize}
+Thus $U<\infty$, which proves the theorem.
+\end{proof}
+
+\section{Numerical data}\label{sec:numerics}
+
+All numbers below are reproducible with the code in \cite{BealeB}.
+
+\emph{Signs.} Over all squarefree $n\le3\cdot10^5$, computed in exact integer arithmetic on $\exp W(n)$, the counts by number of prime factors $k$ are:
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$W>0$ & 25997 & 66529 & 0 & 0 & 0 & 159\\
+$W=0$ & 0 & 0 & 61104 & 11007 & 3978 & 0\\
+$W<0$ & 0 & 0 & 0 & 13588 & 0 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Some explicit values: $W(2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19)=-16.1166\ldots$ and $W(2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot1009)=+9.7354\ldots$. Also $W(11\cdot13\cdot17\cdot19\cdot23\cdot1031)=-0.00231\ldots$, a six-factor example with all prime factors at least $11$.
+
+\emph{Means and energies.} Theorem~\ref{thm:means}(b) gives $m_2(0)=1.386294$, $m_4(0)=-0.477277$, $m_6(0)=0.103597$, $m_8(0)=-0.013756$, $m_{10}(0)=0.001214$ and $m_{12}(0)=-0.000076$. Numerical double integration gives $e_2(0)=0.772589$, $e_4(0)\approx0.1376$, $e_6(0)\approx0.0512$, $e_8(0)\approx0.0216$ and $e_{10}(0)\approx0.0095$, so the partial sums are consistent with Theorem~\ref{thm:means}(d).
+
+\emph{Absolute mass.} Monte Carlo integration over $\Delta_k(0)$, with Dirichlet$(\frac12,\dots,\frac12)$ importance sampling, gives:
+
+\begin{center}
+\begin{tabular}{lccccccccc}
+\toprule
+$k$ & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20\\
+\midrule
+$A_k$ & 0.4773 & 0.3353 & 0.2606 & 0.2100 & 0.176 & 0.139 & 0.113 & 0.06 & 0.05\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The standard errors are below $10^{-3}$ for $k\le10$ and grow to about $0.03$ at $k=20$. The partial sum through $k=20$ is $1.83$, and the total $\sum_{k\ge4}A_k$ is about $2$. The signed means from the same samples reproduce the exact $m_k(0)$ above.
+
+\section{Context}\label{sec:context}
+
+Let $E$ denote the restriction of $W$ to rough squarefree composites with an even number of prime factors. The reformulation in \cite{BealeA} expresses the twin prime sum through the shifted correlation $\sum_mE(m)E(m-2)$, under analytic hypotheses that have not been independently checked. Proposition~\ref{prop:reflection} explains why only even factor counts appear. Theorems~\ref{thm:signs}--\ref{thm:abs} describe what $E$ looks like.
+\begin{itemize}
+\item It is not ``positive on semiprimes and negative elsewhere'': its sign alternates between factor counts $2$ and $4$ and is mixed from $6$ on.
+\item Its semiprime part has mean $2\log2$, which exceeds the total composite mean $1$.
+\item The other factor counts contribute a net $1-2\log2$ against an absolute mass of about $2$.
+\end{itemize}
+Shifted correlations of such weights are subject to the parity problem of sieve theory, and nothing in this note bears on twin primes.
+
+\section*{Acknowledgments and disclosure}
+
+These results were developed with substantial assistance from AI systems: ChatGPT (OpenAI) and Claude (Anthropic). The AI systems were used for exploration, computation and drafting. The proof of Theorem~\ref{thm:abs} was first produced in a ChatGPT session in response to an incorrect claim that the absolute mass diverges; it was then checked step by step in a Claude session. The remaining proofs and computations were produced in Claude sessions. \textit{[Author: please revise this paragraph to reflect your own checking, and to meet the target venue's policy on AI-assisted work.]}
+
+\begin{thebibliography}{99}
+
+\bibitem{BealeA} B.~A.~Myers, \emph{Beale\_A}, research repository, 2026, \url{https://github.com/PrototypeVersions/Beale_A}.
+
+\bibitem{BealeB} B.~A.~Myers, \emph{Beale\_B}, research repository with code and data for this note, 2026, \url{https://github.com/PrototypeVersions/Beale_B}.
+
+\bibitem{CS} H.~B.~Curry and I.~J.~Schoenberg, On P\'olya frequency functions IV: the fundamental spline functions and their limits, \emph{J. Analyse Math.} \textbf{17} (1966), 71--107.
+
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications \textbf{57}, AMS, Providence, RI, 2010.
+
+\bibitem{GY} D.~A.~Goldston and C.~Y.~Y\i ld\i r\i m, Higher correlations of divisor sums related to primes I: triple correlations, \emph{Integers} \textbf{3} (2003), A5.
+
+\bibitem{Graham} S.~Graham, An asymptotic estimate related to Selberg's sieve, \emph{J. Number Theory} \textbf{10} (1978), 83--94.
+
+\bibitem{GKM} A.~Granville, D.~Koukoulopoulos and J.~Maynard, Sieve weights and their smoothings, preprint, arXiv:1606.06781.
+
+\bibitem{Prekopa} A.~Pr\'ekopa, On logarithmic concave measures and functions, \emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), 335--343.
+
+\end{thebibliography}
+
+\end{document}

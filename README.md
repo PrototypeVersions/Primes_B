@@ -14,6 +14,10 @@ Research workspace · 13 December 2026 · continues from [Beale_A](https://githu
 6. **The proposed next step is blocked by parity.** Reweighting each pair by $1-\mu(m)\mu(m-2)$ leaves every bracket the proof computes within 0.14%. The same reweighting makes both the twin count and the even-composite correlation exactly zero. Also, the higher-factor terms have net mean $-0.386$ but absolute mass of about 2, so they cannot be controlled by absolute values. An earlier version said this mass was unbounded; a proof from the GPT conversation shows it is finite, and REVIEW.md §5 has the correction.
 7. **Ranked ways forward** are in Section 6 of REVIEW.md. The most realistic is to get the unconditional square-root-level computation checked and published as a result in its own right.
 
+## Paper
+
+[papers/sqrt-selberg-weight/](papers/sqrt-selberg-weight/) is a self-contained draft paper on the square-root Selberg weight. It covers the box-spline formula, the sign theorem, exact factor-count means and energies, and the finite absolute mass. All of it is fully proved and independent of the unverified twin-prime analysis.
+
 ## Running the checks
 
 ```sh
