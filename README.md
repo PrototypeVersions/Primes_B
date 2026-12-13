@@ -25,8 +25,10 @@ Only `gcc` and `python3` are needed: no packages and no network access.
 
 | File | Contents |
 |---|---|
+| [SECOND_LOOK.md](SECOND_LOOK.md) | Every Beale_A route in one table; why the September 2026 two-point Chowla theorem still leaves a parity counterfeit |
 | [REVIEW.md](REVIEW.md) | The note: checks, closed form, exact restatement, numerics, parity test, directions |
 | [check_reflection_b.py](check_reflection_b.py) | Exact-arithmetic checks of the weight and the box-spline form |
 | [src/reflect.c](src/reflect.c) | Brackets, factor-count decomposition, twisted sum $M$, parity model, for $X$ up to $10^{10}$ |
 | [src/limit_means.c](src/limit_means.c) | Limiting means of the weight by factor count, as the roughness exponent goes to 0 |
+| [src/counterfeit.c](src/counterfeit.c) | Classical and band parity counterfeits against fixed-residue Chowla, type-I and prime statistics |
 | [results/](results/) | Outputs quoted in REVIEW.md |
