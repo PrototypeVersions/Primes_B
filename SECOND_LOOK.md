@@ -2,7 +2,7 @@
 
 Beale_B note · 13 December 2026 · follows [REVIEW.md](REVIEW.md)
 
-**Short answer.** After rereading all of Beale_A, I still don't see a route to a full proof. One ingredient has appeared since most of those notes were written: the two-point Chowla theorem reported in September 2026. It removes the classical parity obstruction. A slightly different obstruction survives it, and Beale_A's own band construction already shows how. Section 2 gives the details with numbers.
+**Short answer.** After rereading all of Beale_A, I still don't see a route to a full proof. One ingredient has appeared since most of those notes were written: the two-point Chowla theorem reported in September 2026. It removes the classical parity obstruction. Beale_A's own band construction survives it once the band grows with $X$, so what is missing is uniformity in the modulus. Section 2 gives the details with numbers.
 
 ## 1. Every route in Beale_A
 
@@ -47,16 +47,24 @@ The inner sum tends to $-1$: it is $-0.78$, $-0.86$, $-0.97$ and $-1.02$ at $K=1
 
 Here $f$ is the Liouville function of the part of $n$ above 100. The type-I counts and primes-in-progression sums move by 0–3% under the band counterfeit at this size. I'd expect biases of that size, about $1/\log^2X$, to vanish in the limit, but these numbers cannot show it (full output in [`results/`](results/)).
 
-So the band counterfeit has no twins and agrees with everything the new theorem controls. It is excluded only by Chowla for $g=\lambda\chi$. That function is not multiplicative, so the theorem does not cover it. Chowla for functions like this is "Chowla on almost primes". Tao's remark and L. Wang's October 2026 note identify this as beyond current methods.
+The band counterfeit has no twins and agrees with fixed-class Chowla for $\lambda$ on small moduli. It is excluded by Chowla for $g=\lambda\chi$.
+
+> **Correction (13 December, evening).** An earlier version said the theorem cannot reach $g=\lambda\chi$ because $g$ is not multiplicative. That is wrong for a **fixed** band. Then $\chi(m)$ depends only on $m$ modulo $Q_Y=\prod_{Y\le p<Y^2}p$. So $\sum\lambda(m)\chi(m)\lambda(m-2)\chi(m-2)$ splits into finitely many fixed-residue-class Chowla sums, which the theorem makes $o(X)$. The run above uses the fixed band $[100,10^4)$, so its last-but-one column is a violation of the theorem after all.
+
+The counterfeit survives only if the band grows with $X$, as in PARITY_TEST, where $Y=\exp(\sqrt{\log X})$. Then $Q_Y$ grows faster than any power of $\log X$, and the number of residue classes grows with it. Whether the theorem still excludes it depends on how its error term depends on the modulus. **So the missing input is uniformity in the modulus**, not multiplicativity.
 
 ## 3. What would count as a way forward
 
-A route would need an input that the band counterfeit violates: two-point Chowla for $\lambda$ twisted by divisibility conditions on large primes, at the literal shift 2. One concrete version is to prove
+A route needs two-point Chowla for $\lambda$ that is uniform in the residue class, for moduli that grow with $X$. Two benchmarks show what kind of uniformity has worked or is known to suffice:
 
-$$
-\sum_{m\le X}\lambda(m)\chi(m)\lambda(m-2)\chi(m-2)=o(X)
-$$
+* **Function fields.** Sawin and Shusterman proved the twin prime conjecture over $\mathbb F_q[T]$, for suitable $q$, essentially this way. Their key steps were a level of distribution close to 1 for the Möbius function in progressions, and Chowla with large uniformity in the shifts.
+* **Integers, conditionally.** Murty and Vatwani (2017) showed that the Elliott–Halberstam conjecture, together with equidistribution of $\mu$ over shifted primes in arithmetic progressions, gives the Hardy–Littlewood asymptotic for twin primes.
 
-uniformly for band signs $\chi$ of this kind. A proof would have to go beyond multiplicativity, because $\lambda\chi$ is not multiplicative. Using the September 2026 theorem as a black box cannot supply it.
+The concrete next task is to read the September 2026 preprint and extract how its error term depends on the modulus $q$. That would determine:
 
-I can't tell you that this is tractable, and current expert opinion says it isn't. It is, however, the sharpest statement I can give of where a proof would have to come from. It is also checkable: before investing in a new idea, run it against `counterfeit.c`. If it holds for the band model, it cannot prove twin primes.
+* how fast the band may grow before the counterfeit escapes;
+* how far that is from the moduli near $\sqrt X$ that the divisor split and the reflected sum need.
+
+I expect a very large gap. A saving of a fixed power of $\log X$ can only absorb moduli of logarithmic size. Even so, this measures the gap exactly instead of describing it.
+
+It is also checkable: before investing in a new idea, run it against `counterfeit.c`. If it holds for a band model whose band grows with $X$, it cannot prove twin primes.
