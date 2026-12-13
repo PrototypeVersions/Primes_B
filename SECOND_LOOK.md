@@ -68,3 +68,13 @@ The concrete next task is to read the September 2026 preprint and extract how it
 I expect a very large gap. A saving of a fixed power of $\log X$ can only absorb moduli of logarithmic size. Even so, this measures the gap exactly instead of describing it.
 
 It is also checkable: before investing in a new idea, run it against `counterfeit.c`. If it holds for a band model whose band grows with $X$, it cannot prove twin primes.
+
+## 4. Result of the uniformity check
+
+I read the September 2026 preprint (OpenAI, *Ordinary two-point correlations of multiplicative functions*, 87 pp.). Its Theorem 1.1 bounds $\sum_{n\le X}\lambda(a_1n+b_1)\lambda(a_2n+b_2)$ by $C_{a_1,a_2,b_1,b_2}X/(\log X)^c$. The exponent $c$ is absolute, but the constant depends on the forms. The authors say explicitly that the implied constants need not be effective and that no uniformity is asserted for coefficients growing with $X$. Proposition 2.1 has the same form, with modulus $l$ and shift $h$ entering only through $\ll_{h,l}$ and through thresholds in $X$ that depend on them.
+
+* **As a black box.** The theorem excludes band counterfeits only for bands that grow so slowly that a diagonal argument still applies. There is no explicit rate.
+* **What an audit could give.** Tracing $h$ and $l$ through the proof might be possible. They enter through the prime number theorem modulo 5 with the primes dividing $lh$ removed, through the Braverman comparison (Lemma 3.1), and through the short-interval estimate in progressions (Lemma 4.4). Even so, the natural outcome is moduli up to a power of $\log X$, and the non-effective constants may block even that.
+* **What would be needed.** Excluding a band $[Y,Y^2)$ needs Chowla in progressions with moduli of size $Y^{O(1)}$. PARITY_TEST's band has $Y=e^{\sqrt{\log X}}$. The twin-prime reductions need roughness $X^\theta$, which means moduli that are a power of $X$.
+
+**Verdict.** The gap runs from powers of $\log X$ to powers of $X$, so it is exponential. Using this theorem does not lead to twin primes. A route would need a new method with Elliott–Halberstam-type uniformity for two-point Chowla, which is the Sawin–Shusterman ingredient over $\mathbb F_q[T]$.
