@@ -12,3 +12,5 @@
 **What was checked.** The hypotheses of Maynard's Corollary 1.2 (moduli up to x^{1/2+Δ}, the divisor window, 0 < Δ < 1/42, η < (1−42Δ)/4, a fixed residue) match the application with Δ = 2δ, η = δ. The shape of the Bettin–Chandee Theorem 1 bound matches the one used. The exponent arithmetic giving 39/40 + 29κ/20 and 15/16 + 3κ/2, hence κ < 1/58, is correct. The main-term constants 2A and 4A follow from Mertens' theorem and the Dickman integral.
 
 **Still needs a specialist** (as the paper says): the separation-of-variables step before Bettin–Chandee, the exceptional-d sieve bound, the weak-convergence argument in Lemma 4, and the overall error bookkeeping in the successive limits.
+
+**Repository rename:** The LaTeX source now uses the current `Primes_A`, `Primes_B`, and `Primes_C` repository names wherever applicable. The checked-in `main.pdf` is a prior compiled snapshot and may retain former repository names; rebuild `main.tex` to obtain updated references.
