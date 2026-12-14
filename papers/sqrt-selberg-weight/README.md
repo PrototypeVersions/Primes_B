@@ -18,3 +18,5 @@
 * Read every proof yourself, and confirm that the Acknowledgments/disclosure paragraph matches what you checked and the venue's AI policy.
 * Check the bibliographic details: the published version of GKM, and the page numbers for Curry–Schoenberg and Prékopa.
 * Suggested venues: arXiv (math.NT) first; then a journal for short self-contained notes, such as *Integers* or *Research in Number Theory*.
+
+**Repository rename:** The LaTeX source now uses the current `Primes_A`, `Primes_B`, and `Primes_C` repository names wherever applicable. The checked-in `main.pdf` is a prior compiled snapshot and may retain former repository names; rebuild `main.tex` to obtain updated references.
