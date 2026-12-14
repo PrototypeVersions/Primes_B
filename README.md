@@ -1,13 +1,13 @@
-# Beale_B — twin primes after the reflected divisor sum
+# Primes_B — twin primes after the reflected divisor sum
 
-Research workspace · 13 December 2026 · continues from [Beale_A](https://github.com/PrototypeVersions/Beale_A), which is used read-only and was not modified.
+Research workspace · 13 December 2026 · continues from [Primes_A](https://github.com/PrototypeVersions/Primes_A), which is used read-only and was not modified.
 
-**Status.** There is no proof of the twin prime conjecture here. The main note, [REVIEW.md](REVIEW.md), is an independent check of Beale_A's latest reduction, the [reflected divisor sum](https://github.com/PrototypeVersions/Beale_A/blob/main/REFLECTION.md). It also says what that reduction does and does not leave to prove.
+**Status.** There is no proof of the twin prime conjecture here. The main note, [REVIEW.md](REVIEW.md), is an independent check of Primes_A's latest reduction, the [reflected divisor sum](https://github.com/PrototypeVersions/Primes_A/blob/main/REFLECTION.md). It also says what that reduction does and does not leave to prove.
 
 ## Findings
 
 1. **The exact identities hold.** The reflection identity, the semiprime and four-factor formulas, and the vanishing on odd factor counts are all confirmed in exact integer arithmetic up to 300,000.
-2. **One correction.** Composites with six or eight prime factors take **both** signs, so the higher-factor terms are not all negative. The first six-factor case with a negative weight is 182,490, just past Beale_A's check range.
+2. **One correction.** Composites with six or eight prime factors take **both** signs, so the higher-factor terms are not all negative. The first six-factor case with a negative weight is 182,490, just past Primes_A's check range.
 3. **A closed form.** $W(n)=2G_n^{(k-2)}(\tfrac12\log n)$, where $G_n$ is the box spline (density of a sum of uniforms) built from the logs of the prime factors. This explains the whole sign table and gives a short proof of the four-factor sign.
 4. **What is left to prove, exactly.** Given the analytic claims, twin-prime count $=\mathcal A+\tfrac14 M+\text{error}$. Here $M=\sum\mu(m)\mu(m-2)F(m)F(m-2)$ is a weighted two-point Chowla sum on rough integers. The reduction moves the problem; it does not shrink it.
 5. **The numerics agree with the reduction.** Up to $X=10^{10}$ the brackets match the predicted values 4, 2, 2, and the even-composite correlation tracks the twin count more closely as $X$ grows.
@@ -32,7 +32,7 @@ Only `gcc` and `python3` are needed: no packages and no network access.
 
 | File | Contents |
 |---|---|
-| [SECOND_LOOK.md](SECOND_LOOK.md) | Every Beale_A route in one table; why the September 2026 two-point Chowla theorem still leaves a parity counterfeit |
+| [SECOND_LOOK.md](SECOND_LOOK.md) | Every Primes_A route in one table; why the September 2026 two-point Chowla theorem still leaves a parity counterfeit |
 | [REVIEW.md](REVIEW.md) | The note: checks, closed form, exact restatement, numerics, parity test, directions |
 | [check_reflection_b.py](check_reflection_b.py) | Exact-arithmetic checks of the weight and the box-spline form |
 | [src/reflect.c](src/reflect.c) | Brackets, factor-count decomposition, twisted sum $M$, parity model, for $X$ up to $10^{10}$ |
