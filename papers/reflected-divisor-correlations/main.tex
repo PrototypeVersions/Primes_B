@@ -1,0 +1,277 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title[Reflected divisor correlations]{Reflected divisor correlations at the square-root scale\\ and a parity reduction for twin primes}
+
+\author{Blake A. Myers}
+\address{Independent researcher, Dallas, Texas, USA}
+\urladdr{https://sites.google.com/view/blake-a-myers/home}
+\thanks{ORCID: 0009-0003-6604-4030.}
+
+\date{13 December 2026. Preprint; not yet refereed.}
+
+\subjclass[2020]{11N05, 11N35, 11L05}
+\keywords{twin primes, sieve theory, parity problem, truncated divisor sums, Kloosterman fractions, rough integers}
+
+\begin{document}
+
+\begin{abstract}
+We study a roughness-restricted reflected divisor weight. It agrees with the prime logarithm on primes and vanishes on squarefree integers with an odd number of prime factors greater than one. Using the fixed-residue distribution theorem of Maynard and the trilinear Kloosterman-fraction estimate of Bettin and Chandee, we give an argument for two of its correlations at the literal shift two: its mixed correlations with primes and its two-point autocorrelation. In a successive-limit regime, their main terms are respectively twice and four times the Hardy--Littlewood prediction for the weighted twin-prime count. The resulting identity reduces that count to a signed correlation supported on composites with an even number of prime factors. Equivalently, it reduces the count to a specific rough, weighted M\"obius correlation. A summed remainder estimate for bounded divisor coefficients permits sifting levels $X^\kappa$ for $\kappa<1/58$. The remaining parity-sensitive correlation is not estimated, and no assertion of twin-prime infinitude is made. The arguments have not been refereed and are presented for independent review. The structure of the weight on individual integers (its signs, mean values and absolute mass) is treated in a companion paper.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main statements}
+
+Truncated divisor sums are classical substitutes for prime indicators in correlations; see Goldston and Y\i ld\i r\i m \cite{GY}. Parity-balanced quantities likewise play a central role in the asymptotic sieve of Bombieri \cite{Bom,FI98,Ford05}. The objective here is more specific. We retain a simple exact reflection identity at the square-root divisor threshold while computing three correlations over polynomially rough integers. The result is not a lower-bound sieve for prime pairs. Its value, if the arguments withstand review, is to separate the computable correlations from one explicitly identified parity-sensitive quantity. Maynard's fixed-residue theorem \cite{May} is used for the mixed correlations, and the Bettin--Chandee estimate \cite{BC} for the double divisor correlation. Neither an Elliott--Halberstam hypothesis nor any recent unrefereed correlation claim is used. The behaviour of the weight on individual integers is studied in the companion paper \cite{Comp}.
+
+Let $X$ tend to infinity, $L=\log X$, $I=(X/3,2X/3]$, and put
+\[
+S=2\prod_{p>2}\Bigl(1-\frac1{(p-1)^2}\Bigr),\qquad \cA=SX/3 .
+\]
+For $n>1$ let $R_z(n)$ indicate that its prime factors all exceed $z$, with $R_z(1)=1$. Write $P(n)=\one_{n\text{ prime}}\log n$ and define
+\begin{equation}\label{eq:W}
+W(n)=\sum_{d\mid n}\mu(d)(\log n-2\log d)_+,\qquad F(n)=R_z(n)W(n).
+\end{equation}
+Here $t_+=\max(t,0)$. In a bracket $[U,V]=\sum_{m\in I}U(m)V(m-2)$, summation is over integers. Let $T=[P,P]$. Let $E(n)$ be $W(n)$ on $z$-rough squarefree composites with an even number of prime factors, and zero elsewhere.
+
+\begin{theorem}\label{thm:main}
+For sufficiently small fixed $\delta>0$, put $\theta=\delta^{5/4}$ and $z=X^\theta$. Then
+\begin{align}
+[F,P]&=2\cA+O(X\sqrt\delta)+o_\delta(X),\label{eq:FP}\\
+[P,F]&=2\cA+O(X\sqrt\delta)+o_\delta(X),\label{eq:PF}\\
+[F,F]&=4\cA+O(X\sqrt\delta)+o_\delta(X).\label{eq:FF}
+\end{align}
+The constants in the displayed $O$ terms are absolute. The order of limits is $X\to\infty$ first, then $\delta\downarrow0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:parity}
+With the parameters of Theorem~\ref{thm:main}, define
+\[
+M_\delta(X)=\sum_{m\in I}\mu(m)\mu(m-2)F(m)F(m-2).
+\]
+Then
+\begin{align}
+T&=[E,E]+O(X\sqrt\delta)+o_\delta(X),\label{eq:TEE}\\
+T&=\cA+\tfrac14M_\delta(X)+O(X\sqrt\delta)+o_\delta(X).\label{eq:TM}
+\end{align}
+In particular, the Hardy--Littlewood asymptotic $T\sim\cA$ is equivalent to
+\begin{equation}\label{eq:equiv}
+\lim_{\delta\downarrow0}\ \limsup_{X\to\infty}\frac{|M_\delta(X)|}{X}=0 .
+\end{equation}
+\end{corollary}
+
+The equivalence concerns the weighted count on $I$. A lower bound $[E,E]\ge cX$ for arbitrarily large $X$ at arbitrarily small fixed $\delta$, with $c>0$ independent of $\delta$, would imply infinitely many twin primes. Such a bound is open. The order of limits in \eqref{eq:equiv} must not be replaced with a claim about an arbitrarily moving roughness exponent.
+
+\section{Reflection and the harmonic main terms}
+
+\begin{lemma}\label{lem:reflection}
+For squarefree $n>1$, $(1-\mu(n))W(n)=2\Lambda(n)$, where $\Lambda$ is the von Mangoldt function. In particular $W(p)=\log p$; for distinct primes $p<q$, $W(pq)=2\log p$; and $W$ vanishes on squarefree integers with an odd number of prime factors, at least three.
+\end{lemma}
+
+\begin{proof}
+Replace each divisor $d$ by $n/d$ in the negative part of the full sum $\sum_{d\mid n}\mu(d)(\log n-2\log d)$. Since $\mu(n/d)=\mu(n)\mu(d)$, this full sum equals $(1-\mu(n))W(n)$. Also $\sum_{d\mid n}\mu(d)=0$ and $\sum_{d\mid n}\mu(d)\log(n/d)=\Lambda(n)$, so the full sum equals $2\Lambda(n)$. For $pq$ the divisors below its square root are $1$ and $p$, which gives the stated formula.
+\end{proof}
+
+All weights in \eqref{eq:W} on rough integers in the intervals in question are $O_\theta(L)$, since the number of prime factors is at most $1/\theta+O(1)$. The number of integers in either interval divisible by a prime square $p^2$ with $p>z$ is $O(X/z+\sqrt X)$. Consequently they contribute $o_\theta(X)$ to any of the brackets considered here. For all sufficiently large $X$, all primes in these intervals are rough. Thus $F=P+E$ and $\mu F=E-P$ hold on the squarefree part, and are valid in brackets up to $o_\theta(X)$.
+
+For the analytic computations set
+\[
+f(t)=1-2t\quad(0\le t\le1/2),\qquad a_d=\mu(d)R_z(d)f(\log d/L)\one_{d\le\sqrt X}.
+\]
+We may replace $F(n)$ by $LR_z(n)\sum_{d\mid n}a_d$. Indeed $\log n=L+O(1)$ uniformly, the positive-part map is Lipschitz, and the change is $O_\theta(1)$ on rough arguments. A standard dimension-two upper sieve bounds the number of pairs with both arguments rough by $O_\theta(X/L^2)$. (Use level $X^{1/4}$ and, if necessary, sift to a smaller fixed power of $X$.) Mixed and double correlation errors are therefore $O_\theta(X/L)=o_\theta(X)$. The same observation permits replacing a prime logarithm by $L$ in the mixed brackets.
+
+\begin{lemma}\label{lem:harmonic}
+For $B(d)=d$ or $\varphi(d)$ and fixed $\theta>0$, let $H_B=\sum_da_d/B(d)$. As $X\to\infty$,
+\begin{equation}\label{eq:harm}
+H_B=2e^\gamma\theta+O_N(\theta^N)+o_\theta(1)\quad(N>1),\qquad
+\sum_d\frac{|a_d|}{B(d)}\ll\theta^{-1}+o_\theta(1).
+\end{equation}
+Here the first bound is for small $\theta$, and $\gamma$ is Euler's constant.
+\end{lemma}
+
+\begin{proof}
+The limiting signed measure of $\log d/L$ with weights $\mu(d)R_z(d)/d$ on $[0,1]$ is the restriction of
+\[
+\nu_\theta=\delta_0+\sum_{j\ge1}\frac{(-1)^j}{j!}\Bigl(\one_{t\ge\theta}\frac{\dd t}{t}\Bigr)^{*j}.
+\]
+On each compact interval there are finitely many summands. This follows from the prime harmonic sum formula by expanding into ordered tuples of distinct primes, with repeats negligible since $\sum_{p>z}p^{-2}=o(1)$. The same limit holds for $1/\varphi(d)$, because $d$ has boundedly many factors above $z$. The unsigned measure is bounded on $[0,c]$ by $\exp(\int_\theta^c\dd t/t)=c/\theta$ for $c\ge\theta$, and by one below it. Away from zero its density is bounded for fixed $\theta$, by the finite convolution expression.
+
+If $G(t)=\nu_\theta([0,t])$, multiplying the convolution density by $t$ gives $tG'(t)=-G(t-\theta)$ for $t>\theta$, with $G=1$ on $[0,\theta]$. Thus $G(t)=\rho(t/\theta)$, where $\rho$ is the Dickman function. The integral identity $s\rho(s)=\int_{s-1}^s\rho(v)\,\dd v$ for $s\ge1$ gives positivity, monotonicity and $\rho(j)\le1/j!$ at positive integers. Its Laplace transform is
+\[
+\int_0^\infty e^{-ws}\rho(s)\,\dd s=w^{-1}\exp\Bigl(-\int_w^\infty\frac{e^{-v}}{v}\,\dd v\Bigr).
+\]
+Taking $w\downarrow0$ gives $\int_0^\infty\rho(s)\,\dd s=e^\gamma$. Integration by parts with $f(1/2)=0$ yields the limit $2\int_0^{1/2}\rho(t/\theta)\,\dd t$. Factorial decay makes its difference from $2\theta e^\gamma$ smaller than any fixed power of $\theta$. This proves \eqref{eq:harm}.
+\end{proof}
+
+\section{Mixed prime correlations}
+
+We use the fundamental lemma of the sieve in its standard form of dimension at most two \cite[Thm.~3.6]{FordNotes}. For $s=\log D/\log z$ sufficiently large, it provides upper and lower coefficients, supported on squarefree $e\le D$ composed of primes at most $z$, of magnitude at most one, with relative main-term error $O(\exp(-cs))$. The constant can be fixed for the local densities used below, since their Euler products satisfy the dimension bound uniformly by Mertens' theorem. We also use its upper-bound consequence at fixed large $s$, with an absolute constant and an additive sum of absolute remainders. Signed divisor coefficients are handled by applying these bounds before subtraction.
+
+Fix $\theta=\delta^{5/4}$ as in Theorem~\ref{thm:main}. For a squarefree $d$, let $u(d)$ be the product of its prime factors at most $X^{1/40}$. Call $d$ \emph{exceptional} if
+\[
+X^{1/2-\delta}<d\le\sqrt X,\qquad u(d)\le X^{6\delta}.
+\]
+Only rough $d$ with $a_d\ne0$ matter. The unsigned harmonic measure from Lemma~\ref{lem:harmonic} gives
+\begin{equation}\label{eq:excmass}
+\sum_{d\text{ exceptional}}\frac{\mu^2(d)R_z(d)}{d}\ll\frac{\delta^2}{\theta}+o_\delta(1).
+\end{equation}
+To see this, split $d=uv$ with $u=u(d)$. For $6\delta<1/40$, the unsigned harmonic mass of rough $u\le X^{6\delta}$ is $O(\delta/\theta)+o_\delta(1)$. For each limiting exponent of $u$, the exponent of $v$ lies in a strip of width $\delta$ near $1/2$, and $v$ has all prime factors above $X^{1/40}$. Its limiting unsigned measure has bounded density on that compact region, by the fixed finite convolution formula. Weak convergence of the product measure gives \eqref{eq:excmass}, since the strip boundaries carry no limiting mass. All density constants for the $v$ measure are fixed independently of $\delta$.
+
+For an exceptional $d$, write the rough argument as $dk$. We count $k$ in an interval of length $X/(3d)$ with $k$ rough and $dk\pm2$ prime. Sift both forms through $z$, and sift $dk\pm2$ alone up to $X^{1/100}$, assuming $\delta$ is small enough that $\theta<1/100$. There is one forbidden residue at $2$ and two at each odd prime through $z$. In the additional range there is one forbidden residue, except at primes dividing $d$, which have none. The omitted local factors have ratio $1+o_\delta(1)$ uniformly in $d$, since $d$ has $O(1/\theta)$ prime factors exceeding $z$. By Mertens, the resulting product is $O(1/(\theta L^2))$ with an absolute constant. The upper sieve at level $X^{1/5}$ on these two linear forms has remainder $O(X^{1/5}L^C)$ for a fixed $C$, since each squarefree modulus has at most $2^{\omega(e)}$ roots and the count per root has error at most one. This error is negligible against $X/(d\theta L^2)$, uniformly in $d\le\sqrt X$. In particular the count is $\ll X/(d\theta L^2)$. Multiplying by $L^2|a_d|\le2\delta L^2$ and using \eqref{eq:excmass}, the exceptional contribution is
+\begin{equation}\label{eq:exc}
+O(X\delta^3/\theta^2)+o_\delta(X)=O(X\sqrt\delta)+o_\delta(X).
+\end{equation}
+
+For the other $d$, count primes $dk\pm2$ while sifting $k$ by odd primes through $z$; parity is automatic for large primes since $d$ is odd. The local density on primes is $1/(p-1)$ for odd $p\le z$. Use sieve level $D=X^{\delta/2}$. In each progression the prime lies in the fixed reduced class $\pm2\bmod de$, where $e$ is the sieve divisor, and $\varphi(de)=\varphi(d)\varphi(e)$. The pair $(d,e)$ is uniquely determined by its modulus, because their prime ranges are disjoint.
+
+If $d\le X^{1/2-\delta}$ then $de\le X^{1/2-\delta/2}$, and Bombieri--Vinogradov applies. Otherwise $u(d)>X^{6\delta}$. Multiplying its factors until the first crossing of $X^{6\delta}$ produces a divisor $b\mid de$ with
+\[
+X^{6\delta}<b\le X^{6\delta+1/40},\qquad de\le X^{1/2+\delta/2}.
+\]
+Maynard \cite[Cor.~1.2]{May} bounds the sum of absolute prime-count remainders for a fixed residue $a$ and moduli $q\le x^{1/2+\Delta}$, coprime to $a$, that have a divisor with exponent strictly between $2\Delta+\eta$ and $\min(1/10-7\Delta/5-\eta,\,1/2-19\Delta-\eta)$. This holds for $0<\Delta<1/42$ and $0<\eta<(1-42\Delta)/4$. Take $\Delta=2\delta$ and $\eta=\delta$. The required range is then $(5\delta,\min(1/10-19\delta/5,\,1/2-39\delta))$, and our divisor exponents lie strictly inside it for sufficiently small $\delta$. These inequalities have fixed slack at the two endpoints $x\asymp X$ of the prime interval. The residue is fixed, not dependent on the factorization. Both theorems give arbitrary logarithmic savings. Since $de$ is unique and the sieve and divisor coefficients are bounded, the sum of the absolute errors can be used directly. Replacing the main count on the prime interval by $X/(3L)(1+o(1))$ uses the prime number theorem.
+
+Put $V_*(z)=\prod_{2<p\le z}(1-1/(p-1))$. The mixed bracket, for either sign of the shift, is
+\[
+\frac{XL}{3}V_*(z)H_\varphi+O(X\delta^3/\theta^2)+O\bigl(X\theta^{-2}\exp(-c\delta/\theta)\bigr)+o_\delta(X).
+\]
+The first error includes restoring exceptional $d$ to the main term, using \eqref{eq:excmass}, $|a_d|\le2\delta$ and $LV_*\ll1/\theta$. The second error uses the absolute harmonic sum \eqref{eq:harm} before signs are combined. Mertens gives $LV_*(z)\to Se^{-\gamma}/\theta$. Lemma~\ref{lem:harmonic}, $\delta/\theta=\delta^{-1/4}$ and \eqref{eq:exc} prove \eqref{eq:FP} and \eqref{eq:PF}.
+
+\section{A summed remainder for two divisor weights}
+
+We give the estimate with arbitrary separated divisor coefficients, which is useful independently of their particular choice in \eqref{eq:W}.
+
+\begin{proposition}\label{prop:remainder}
+Fix $0<\kappa<1/58$, $\theta>0$, and $z=X^\theta$. Let $c_d,b_r$ be coefficients of magnitude at most one, supported on squarefree $z$-rough integers not exceeding $\sqrt X$. Let $w$ be a smooth weight supported in a fixed compact subset of $(0,1)$, with $\|w^{(j)}\|_\infty\ll_jL^{100j}$ for all $j\ge0$. Put $\nu(2)=1$ and $\nu(p)=2$ for odd primes, extended multiplicatively to squarefree integers. For squarefree $h$ supported on primes at most $z$, set
+\[
+\mathcal E_h=\sum_{\substack{d,r\\(d,r)=1}}c_db_r\Biggl(\sum_{\substack{m:\ d\mid m,\ r\mid m-2\\ h\mid m(m-2)}}w(m/X)-\frac{X\nu(h)}{drh}\int_\R w(t)\,\dd t\Biggr).
+\]
+There is $c>0$, depending on $\kappa$, such that
+\begin{equation}\label{eq:sumrem}
+\sum_{\substack{h\le X^\kappa,\ \mu^2(h)=1\\ p\mid h\Rightarrow p\le z}}|\mathcal E_h|\ll X^{1-c}.
+\end{equation}
+The implied constant may depend on the derivative bounds and on $\kappa$.
+\end{proposition}
+
+\begin{proof}
+All relevant $d,r$ are odd for large $X$. For each $h$, allocate each odd prime factor to exactly one of $e\mid m$ and $g\mid m-2$, assigning $2$ to $e$ if present. Thus $eg=h$, there are $\nu(h)$ disjoint choices, and $u=de$, $v=rg$ are coprime. By the Chinese remainder theorem there is one residue class modulo $uv$ with $m\equiv0\pmod u$ and $m\equiv2\pmod v$. Poisson summation for this class gives the zero frequency in the definition of $\mathcal E_h$, plus the terms
+\begin{equation}\label{eq:poisson}
+\frac{X}{uv}\,\widehat w\Bigl(\frac{\ell X}{uv}\Bigr)\exp\Bigl(2\pi i\frac{2\ell\bar u}{v}\Bigr),\qquad\ell\ne0,
+\end{equation}
+where $\bar u$ is an inverse of $u$ modulo $v$ and $\widehat w(t)=\int w(x)\exp(-2\pi itx)\,\dd x$. The sign of the phase has no effect on the subsequent bound. The modulus $v=1$ may be treated by the same formula with phase one. In that case $uv\ll X^{1/2+\kappa}$, and the nonzero frequencies are negligible by decay.
+
+For each split, partition the $u,v$ variables dyadically into scales $U,V$, and write $Q=UV$. Their coefficient norms are $O((U/e)^{1/2})$ and $O((V/g)^{1/2})$, since the coefficients are supported on multiples of $e$ and $g$ respectively. A nonempty dyadic block has $U\ge e$ and $V\ge g$ when its upper endpoints define the scales. In particular
+\[
+Q\ll X^{1+\kappa},\qquad U+V\ll X^{1/2+\kappa}.
+\]
+For any sufficiently small fixed $\tau>0$, repeated integration by parts in $\widehat w$ allows the blocks with $Q<X^{1-\tau}$, and the frequencies with $|\ell|>(Q/X)X^\tau$, to be omitted with arbitrarily large power saving, even after all splits are summed. Indeed $\widehat w(t)\ll_jL^{100j}(1+|t|)^{-j}$, and there are only polynomially many coefficient pairs and splits. Partition the retained positive and negative frequencies separately into blocks of size $H\ge1$ with $H\ll(Q/X)X^\tau$.
+
+We separate the smooth factor $(Q/(uv))\widehat w(\ell X/(uv))$ on the normalized box $(u/U,\,v/V,\,|\ell|/H)$. After smooth cutoffs equal to one on the box, each fixed derivative is bounded by a power of $L$, uniformly in $HX/Q$. This follows by integrating by parts applied to $x^jw(x)$, which bounds $t^j\widehat w^{(j)}(t)$ by a power of $L$. Fourier inversion in these three variables (using more than three derivatives) yields a superposition of separated phases, with total absolute coefficient mass $O(L^C)$ for a fixed $C$. Multiplication by these phases preserves the coefficient norms. The frequency sequence has norm $O(\sqrt H)$.
+
+Apply the trilinear estimate of Bettin and Chandee \cite[Thm.~1]{BC} with multiplier $2$ or $-2$ and ranges $(U,V,H)$. In its notation, the bound before multiplication by $X/Q$ is
+\[
+\ll_\xi\Bigl(\frac{QH}{h}\Bigr)^{1/2}\Bigl(1+\frac{2H}{Q}\Bigr)^{1/2}\Bigl((HQ)^{7/20+\xi}(U+V)^{1/4}+(HQ)^{3/8+\xi}\bigl(H(U+V)\bigr)^{1/8}\Bigr)
+\]
+for each fixed $\xi>0$. The coprimality condition required by the theorem is exactly the one retained in the sum from the Chinese remainder theorem. Since $H\ll QX^{-1+\tau}$, the multiplier factor is bounded. Thus, absorbing powers of $L$ into an arbitrarily small power $X^{O(\xi)}$, the error per split and dyadic block is bounded by
+\[
+\frac{X^{1+O(\xi)}}{\sqrt h}\Bigl(Q^{-3/20}H^{17/20}(U+V)^{1/4}+Q^{-1/8}H(U+V)^{1/8}\Bigr).
+\]
+Using the upper bounds on $Q$, $U+V$ and $H$, the respective powers of $X$, apart from $h^{-1/2}$ and the $O(\xi)$ loss, are at most
+\[
+\frac{39}{40}+\frac{19}{20}\kappa+\frac{17}{20}\tau,\qquad\frac{15}{16}+\kappa+\tau .
+\]
+There are only logarithmically many blocks. Finally,
+\[
+\sum_{h\le X^\kappa}\frac{2^{\omega(h)}}{\sqrt h}\ll X^{\kappa/2}\log X,
+\]
+by $2^{\omega(h)}\le d(h)$ and the elementary divisor summatory bound. This bounds the sum over all splits and all $h$ of the absolute remainders. The two final exponents, before arbitrarily small losses, are $39/40+(29/20)\kappa$ and $15/16+(3/2)\kappa$. Both are strictly below one if $\kappa<1/58$. Choosing $\tau,\xi$ sufficiently small in terms of this margin proves \eqref{eq:sumrem}.
+\end{proof}
+
+\section{The double correlation}
+
+Fix, for example, $\kappa=1/60$. Choose nonnegative smooth upper and lower approximations to $\one_{(1/3,2/3]}$, with transitions of width $L^{-100}$ and derivative bounds as in Proposition~\ref{prop:remainder}. Their integrals are $1/3+O(L^{-100})$. Split the divisor coefficients into the two signs on each side. In each of the four sign classes the sequence to be sifted is nonnegative, with unsifted weights $|a_da_r|$ and congruences $d\mid m$, $r\mid m-2$. We may restrict to $(d,r)=1$: a common factor would divide $2$, but all divisor factors exceed $z$. Sift $m(m-2)$ by primes at most $z$ at level $X^\kappa$. The densities are $\nu(p)/p$, independent of $d$ and $r$, since $d$ and $r$ have no factors in the sifting range. Proposition~\ref{prop:remainder} applies to each sign class. It supplies the absolute remainder sum $O(X^{1-c})$ needed for both the upper and the lower sieve, before multiplication by $L^2$.
+
+Let $V_2(z)=\frac12\prod_{2<p\le z}(1-2/p)$. After subtracting the sign classes and replacing the smooth intervals by $I$, the fundamental lemma and the absolute harmonic bound give
+\[
+[F,F]=\frac X3L^2V_2(z)\sum_{\substack{d,r\\(d,r)=1}}\frac{a_da_r}{dr}+O\bigl(X\theta^{-4}\exp(-c\kappa/\theta)\bigr)+o_\theta(X).
+\]
+For the error, note that $L^2V_2(z)\ll\theta^{-2}$, while the unsigned double harmonic sum is $O(\theta^{-2})+o_\theta(1)$. The smoothing error is negligible at fixed $\theta$, by the same upper bound and the difference of the integrals. The coprimality condition in the main term may be removed. Pairs sharing a prime $p>z$ contribute at most $O_\theta(1)\sum_{p>z}p^{-2}=o_\theta(1)$ to the double harmonic sum, using the absolute harmonic bound on each cofactor. Thus the sum is $H_{\mathrm{id}}^2+o_\theta(1)$, where $\mathrm{id}(d)=d$.
+
+By Mertens' theorem, $L^2V_2(z)\to Se^{-2\gamma}/\theta^2$. Inserting \eqref{eq:harm}, and reindexing the arbitrary power $N$ to allow for the division by $\theta^2$, we obtain for small fixed $\theta$
+\begin{equation}\label{eq:FFfinal}
+[F,F]=4\cA+O_N(X\theta^N)+O\bigl(X\theta^{-4}\exp(-c\kappa/\theta)\bigr)+o_\theta(X).
+\end{equation}
+In particular $\theta=\delta^{5/4}$ gives \eqref{eq:FF}. This completes the argument for Theorem~\ref{thm:main}.
+
+\section{Parity reduction and its limitations}
+
+\begin{proof}[Proof of Corollary~\ref{cor:parity}]
+The squarefree identities in Lemma~\ref{lem:reflection} give $E=F-P$ and $\mu F=E-P=F-2P$ in the brackets, up to $o_\delta(X)$. Expanding,
+\begin{align*}
+[E,E]&=[F,F]-[P,F]-[F,P]+T+o_\delta(X),\\
+M_\delta(X)&=[F,F]-2[P,F]-2[F,P]+4T+o_\delta(X).
+\end{align*}
+With Theorem~\ref{thm:main}, these give both identities in the corollary. If $T\sim\cA$, then for each sufficiently small fixed $\delta$ the $\limsup$ of $|M_\delta(X)|/X$ is $O(\sqrt\delta)$; this proves \eqref{eq:equiv}. Conversely, the second identity bounds $\limsup_{X\to\infty}|T-\cA|/X$ by $\frac14\limsup_{X\to\infty}|M_\delta(X)|/X+O(\sqrt\delta)$. Letting $\delta\downarrow0$ proves the other direction.
+\end{proof}
+
+The residual correlation in \eqref{eq:TM} is a weighted, roughness-restricted version of a two-point M\"obius correlation. Even cancellation for a fixed pair of unweighted M\"obius functions would not by itself supply \eqref{eq:equiv}. The weights depend on $X$, and the support is polynomially rough. For fixed $\theta$ the support has size $O_\theta(X/L^2)$, and the product of weights may be of size $L^2$. Relative information on this sparse support is essential.
+
+\begin{remark}
+In particular, a two-point Chowla theorem for fixed affine forms and fixed residue classes, such as the one recently announced in \cite{OAI}, controls only the contribution of bounded moduli after $F$ is expanded into divisor sums. Condition \eqref{eq:equiv} requires uniformity for moduli and roughness parameters that grow with $X$. That announcement is not used anywhere in this paper.
+\end{remark}
+
+Nor is $E$ a nonnegative function. In the companion paper \cite{Comp} it is shown that for squarefree $n$ with $k\ge2$ prime factors, $W(n)=2G_n^{(k-2)}(\tfrac12\log n)$, where $G_n$ is the box spline of the logarithms of the prime factors. As a consequence:
+\begin{itemize}
+\item $W\le0$ on four-factor integers;
+\item $W$ takes both signs for every even $k\ge6$;
+\item the semiprime part of $E$ has limiting mean $2\log2$ per integer, which exceeds the total composite mean $1$.
+\end{itemize}
+Thus the semiprime contribution alone is not a lower bound for $[E,E]$.
+
+There is also a simple information-theoretic obstruction to deducing the missing positivity solely from the three bracket values. On the squarefree rough support, reweight each pair by $1-\mu(m)\mu(m-2)$. This deletes all prime--prime and all even--even pairs on that support and doubles the opposite-parity pairs. Suppose the unreweighted brackets had their predicted main terms and $T\sim\cA$. Then the reweighted $[F,F]$ would still have main term $4\cA$ in the successive-limit sense, since its change is $-M_\delta(X)$. Similarly the reweighted mixed brackets are $2([F,P]-T)$ and $2([P,F]-T)$, up to negligible nonsquarefree exceptions, so their successive-limit main terms remain $2\cA$. This is an algebraic illustration. It is neither a new distribution theorem for the reweighted sequence nor a counterexample to the twin prime conjecture. It identifies why further parity-sensitive arithmetic, rather than a rearrangement of the three evaluated moments, is required.
+
+\section*{Scope and review status}
+
+The closest classical frameworks are the asymptotic sieve and the study of correlations of truncated von Mangoldt functions \cite{Bom,FI98,Ford05,GY}. What we propose for review is the particular combination of a reflected weight, polynomial roughness, and the fixed-shift correlation estimates above. The exponent $1/58$ is a sufficient range for this particular argument; it is not claimed to be optimal or a record for any general distribution problem. Our literature comparison is preliminary and is not an exhaustive priority search. We do not claim that the residual composite correlation is nonnegative, or any improvement on known bounds for prime pairs. The analytic arguments of Sections~3--5 have not been refereed, and independent review is invited. The proofs do not rely on numerical computation or on unrefereed recent claims about Chowla correlations.
+
+\section*{Acknowledgments and disclosure}
+
+This work was developed with substantial assistance from AI systems: ChatGPT (OpenAI) and Claude (Anthropic). It consolidates AI-assisted research notes in the repositories Beale\_A (the reflection and long-progression notes), Beale\_B (review notes and code) and Beale\_C (an audit of the reflection argument). ChatGPT assisted with the reconstruction, mathematical exposition and drafting of the present arguments. Claude checked the hypotheses of the cited theorems of Maynard and of Bettin and Chandee, together with the exponent arithmetic in Proposition~\ref{prop:remainder}, and prepared this version. The author is responsible for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{BC} S.~Bettin and V.~Chandee, Trilinear forms with Kloosterman fractions, \emph{Adv. Math.} \textbf{328} (2018), 1234--1262. arXiv:1502.00769.
+
+\bibitem{Bom} E.~Bombieri, The asymptotic sieve, \emph{Mem. Accad. Naz. dei XL} \textbf{1/2} (1976), 243--269.
+
+\bibitem{FI98} J.~Friedlander and H.~Iwaniec, Asymptotic sieve for primes, \emph{Ann. of Math. (2)} \textbf{148} (1998), 1041--1065.
+
+\bibitem{Ford05} K.~Ford, On Bombieri's asymptotic sieve, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005), 1663--1674. arXiv:math/0401215.
+
+\bibitem{FordNotes} K.~Ford, \emph{Sieve Methods}, lecture notes, Theorem~3.6. \url{https://ford126.web.illinois.edu/sieve2023.pdf}.
+
+\bibitem{GY} D.~A.~Goldston and C.~Y.~Y\i ld\i r\i m, Higher correlations of divisor sums related to primes I: triple correlations, \emph{Integers} \textbf{3} (2003), A05. arXiv:math/0111212.
+
+\bibitem{May} J.~Maynard, Primes in arithmetic progressions to large moduli I: fixed residue classes, \emph{Mem. Amer. Math. Soc.} (2025). arXiv:2006.06572, Corollary~1.2.
+
+\bibitem{Comp} B.~A.~Myers, The square-root Selberg weight: a box-spline formula, its signs, and its mean values, preprint, 2026 (companion paper).
+
+\bibitem{OAI} OpenAI, Ordinary two-point correlations of multiplicative functions, OpenAI Math Release preprint, 24 September 2026. \url{https://github.com/openai/math}.
+
+\end{thebibliography}
+
+\end{document}

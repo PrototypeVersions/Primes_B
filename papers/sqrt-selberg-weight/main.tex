@@ -24,7 +24,7 @@
 \urladdr{https://sites.google.com/view/blake-a-myers/home}
 \thanks{ORCID: 0009-0003-6604-4030.}
 
-\date{Draft of 13 December 2026}
+\date{13 December 2026. Preprint; not yet refereed.}
 
 \subjclass[2020]{11N25, 11N36, 11N37, 41A15}
 \keywords{Selberg sieve weights, truncated von Mangoldt function, box splines, number of prime factors, parity}
@@ -47,7 +47,7 @@ is the basic weight of the $\Lambda^2$ sieve and of its many descendants \cite{F
 \begin{equation}\label{eq:W}
 W(n)\;=\;\sum_{\substack{d\mid n\\ d^2<n}}\mu(d)\log\frac{n}{d^2}\;=\;2\Lambda_{\sqrt n}(n)\qquad(n>1).
 \end{equation}
-The value $R=\sqrt n$ is the point of symmetry of the divisor lattice of $n$. Pairing $d$ with $n/d$ shows (Proposition~\ref{prop:reflection}) that on squarefree $n$ the function $W$ coincides with $\Lambda$ when $\mu(n)=-1$. When $\mu(n)=+1$ it is left undetermined. Thus $W$ vanishes on squarefree integers with an odd number $k\ge3$ of prime factors, and all of its arithmetic content beyond the primes sits on even factor counts. This observation appears, in different notation, in a recent reformulation of the twin prime problem by a correlation of $W$ restricted to even-factor composites \cite{BealeA}. There the question arose of what the signs and sizes of $W$ on such composites actually are. This note answers that question. It makes no claim about twin primes; see Section~\ref{sec:context}.
+The value $R=\sqrt n$ is the point of symmetry of the divisor lattice of $n$. Pairing $d$ with $n/d$ shows (Proposition~\ref{prop:reflection}) that on squarefree $n$ the function $W$ coincides with $\Lambda$ when $\mu(n)=-1$. When $\mu(n)=+1$ it is left undetermined. Thus $W$ vanishes on squarefree integers with an odd number $k\ge3$ of prime factors, and all of its arithmetic content beyond the primes sits on even factor counts. In the companion paper \cite{Comp}, the twin prime count is reduced, subject to analytic arguments that have not yet been refereed, to a shifted correlation of $W$ restricted to even-factor composites. There the question arose of what the signs and sizes of $W$ on such composites actually are. This note answers that question. It makes no claim about twin primes; see Section~\ref{sec:context}.
 
 Throughout, $n=p_1\cdots p_k$ is squarefree with $p_1<\dots<p_k$. Write $a_i=\log p_i$, $T=\log n$, and $a_S=\sum_{i\in S}a_i$ for $S\subseteq\{1,\dots,k\}$. Granville, Koukoulopoulos and Maynard \cite[(1.7)]{GKM} write smoothed Selberg weights as finite differences of the smoothing function along the logarithms of the prime factors. Our first result reads the finite difference at $R=\sqrt n$ as a derivative of a probability density.
 
@@ -401,7 +401,7 @@ The standard errors are below $10^{-3}$ for $k\le10$ and grow to about $0.03$ at
 
 \section{Context}\label{sec:context}
 
-Let $E$ denote the restriction of $W$ to rough squarefree composites with an even number of prime factors. The reformulation in \cite{BealeA} expresses the twin prime sum through the shifted correlation $\sum_mE(m)E(m-2)$, under analytic hypotheses that have not been independently checked. Proposition~\ref{prop:reflection} explains why only even factor counts appear. Theorems~\ref{thm:signs}--\ref{thm:abs} describe what $E$ looks like.
+Let $E$ denote the restriction of $W$ to rough squarefree composites with an even number of prime factors. The companion paper \cite{Comp} expresses the weighted twin prime sum through the shifted correlation $\sum_mE(m)E(m-2)$, by analytic arguments that have not yet been refereed. Proposition~\ref{prop:reflection} explains why only even factor counts appear. Theorems~\ref{thm:signs}--\ref{thm:abs} describe what $E$ looks like.
 \begin{itemize}
 \item It is not ``positive on semiprimes and negative elsewhere'': its sign alternates between factor counts $2$ and $4$ and is mixed from $6$ on.
 \item Its semiprime part has mean $2\log2$, which exceeds the total composite mean $1$.
@@ -411,7 +411,7 @@ Shifted correlations of such weights are subject to the parity problem of sieve 
 
 \section*{Acknowledgments and disclosure}
 
-These results were developed with substantial assistance from AI systems: ChatGPT (OpenAI) and Claude (Anthropic). The AI systems were used for exploration, computation and drafting. The proof of Theorem~\ref{thm:abs} was first produced in a ChatGPT session in response to an incorrect claim that the absolute mass diverges; it was then checked step by step in a Claude session. The remaining proofs and computations were produced in Claude sessions. \textit{[Author: please revise this paragraph to reflect your own checking, and to meet the target venue's policy on AI-assisted work.]}
+These results were developed with substantial assistance from AI systems: ChatGPT (OpenAI) and Claude (Anthropic). The AI systems were used for exploration, computation and drafting. The proof of Theorem~\ref{thm:abs} was first produced in a ChatGPT session, in response to an earlier incorrect claim that the absolute mass diverges, and was then checked step by step in a Claude session. The remaining proofs and computations were produced in Claude sessions, and all numerical statements can be reproduced with the code in \cite{BealeB}. The research notes that led to this work are in \cite{BealeA}. The author is responsible for the content.
 
 \begin{thebibliography}{99}
 
@@ -420,6 +420,8 @@ These results were developed with substantial assistance from AI systems: ChatGP
 \bibitem{BealeB} B.~A.~Myers, \emph{Beale\_B}, research repository with code and data for this note, 2026, \url{https://github.com/PrototypeVersions/Beale_B}.
 
 \bibitem{CS} H.~B.~Curry and I.~J.~Schoenberg, On P\'olya frequency functions IV: the fundamental spline functions and their limits, \emph{J. Analyse Math.} \textbf{17} (1966), 71--107.
+
+\bibitem{Comp} B.~A.~Myers, Reflected divisor correlations at the square-root scale and a parity reduction for twin primes, preprint, 2026 (companion paper).
 
 \bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications \textbf{57}, AMS, Providence, RI, 2010.
 

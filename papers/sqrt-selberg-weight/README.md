@@ -14,7 +14,7 @@
 
 **What is not new.** The reflection identity is classical (switching). The finite-difference form of smoothed Selberg weights is in Granville–Koukoulopoulos–Maynard (arXiv:1606.06781, eq. 1.7). The paper cites both. The box-spline reading, the sign theorem, the closed-form means and the absolute-mass bound did not turn up in a literature search, but a specialist should confirm that.
 
-**Before submitting**
-* Read every proof yourself, and rewrite the Acknowledgments/disclosure paragraph (marked in the text) to match what you checked and the venue's AI policy.
+**Before submitting** (companion paper: `../reflected-divisor-correlations/`; Zenodo text: `../ZENODO.md`)
+* Read every proof yourself, and confirm that the Acknowledgments/disclosure paragraph matches what you checked and the venue's AI policy.
 * Check the bibliographic details: the published version of GKM, and the page numbers for Curry–Schoenberg and Prékopa.
 * Suggested venues: arXiv (math.NT) first; then a journal for short self-contained notes, such as *Integers* or *Research in Number Theory*.
