@@ -1,8 +1,8 @@
 # Where the reflected divisor sum stands
 
-Beale_B research note · 13 December 2026 · independent review of [Beale_A/REFLECTION.md](https://github.com/PrototypeVersions/Beale_A/blob/main/REFLECTION.md)
+Primes_B research note · 13 December 2026 · independent review of [Primes_A/REFLECTION.md](https://github.com/PrototypeVersions/Primes_A/blob/main/REFLECTION.md)
 
-**Status.** This is not a proof of the twin prime conjecture, and it does not find one. It checks the reflected-divisor reduction from Beale_A, corrects one claim, and adds four things:
+**Status.** This is not a proof of the twin prime conjecture, and it does not find one. It checks the reflected-divisor reduction from Primes_A, corrects one claim, and adds four things:
 
 1. a closed form for the weight (Section 1);
 2. an exact restatement of what the reduction leaves open (Section 2);
@@ -34,7 +34,7 @@ $$
 182{,}490=2\cdot3\cdot5\cdot7\cdot11\cdot79,
 $$
 
-which lies just above Beale_A's check range of 100,000. A rough example is $11\cdot13\cdot17\cdot19\cdot23\cdot1031$. The large-$X$ run in Section 3 finds 228,259 positive and 5,598 negative six-factor rough values in $I$ at $X=10^{10}$.
+which lies just above Primes_A's check range of 100,000. A rough example is $11\cdot13\cdot17\cdot19\cdot23\cdot1031$. The large-$X$ run in Section 3 finds 228,259 positive and 5,598 negative six-factor rough values in $I$ at $X=10^{10}$.
 
 | factor count $k$ | sign of $W$ |
 |---|---|
