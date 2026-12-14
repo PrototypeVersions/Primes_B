@@ -1,10 +1,10 @@
-# A second look at Beale_A: every route, and the one new ingredient
+# A second look at Primes_A: every route, and the one new ingredient
 
-Beale_B note · 13 December 2026 · follows [REVIEW.md](REVIEW.md)
+Primes_B note · 13 December 2026 · follows [REVIEW.md](REVIEW.md)
 
-**Short answer.** After rereading all of Beale_A, I still don't see a route to a full proof. One ingredient has appeared since most of those notes were written: the two-point Chowla theorem reported in September 2026. It removes the classical parity obstruction. Beale_A's own band construction survives it once the band grows with $X$, so what is missing is uniformity in the modulus. Section 2 gives the details with numbers.
+**Short answer.** After rereading all of Primes_A, I still don't see a route to a full proof. One ingredient has appeared since most of those notes were written: the two-point Chowla theorem reported in September 2026. It removes the classical parity obstruction. Primes_A's own band construction survives it once the band grows with $X$, so what is missing is uniformity in the modulus. Section 2 gives the details with numbers.
 
-## 1. Every route in Beale_A
+## 1. Every route in Primes_A
 
 The notes fall into two groups. Some are reductions that end in a missing estimate. The others are obstructions, meaning results about what a given kind of argument cannot do.
 
@@ -35,9 +35,9 @@ $$
 \mathcal A\Big(\sum_{k\le K}\tfrac{\mu(k)\log k}{k}\Big)^2 .
 $$
 
-The inner sum tends to $-1$: it is $-0.78$, $-0.86$, $-0.97$ and $-1.02$ at $K=10^1,10^2,10^3,10^4$. **So the new theorem rules out the classical parity model.** Beale_A's routes restrict to rough integers everywhere, which keeps $k$ and $a$ above the roughness cutoff, so they could not use this.
+The inner sum tends to $-1$: it is $-0.78$, $-0.86$, $-0.97$ and $-1.02$ at $K=10^1,10^2,10^3,10^4$. **So the new theorem rules out the classical parity model.** Primes_A's routes restrict to rough integers everywhere, which keeps $k$ and $a$ above the roughness cutoff, so they could not use this.
 
-**Why that is not enough.** Take Beale_A's band sign, $\chi(n)=-1$ if some prime in $[Y,Y^2)$ divides $n$ and $+1$ otherwise. Reweight by $1-g(m)g(m-2)$ with $g=\lambda\chi$, now at the literal shift 2. Every twin pair still gets weight zero. Since $\chi$ ignores small primes, the averages in fixed residue classes barely move. [`src/counterfeit.c`](src/counterfeit.c) gives, at $X=10^9$ and band $[100,10^4)$:
+**Why that is not enough.** Take Primes_A's band sign, $\chi(n)=-1$ if some prime in $[Y,Y^2)$ divides $n$ and $+1$ otherwise. Reweight by $1-g(m)g(m-2)$ with $g=\lambda\chi$, now at the literal shift 2. Every twin pair still gets weight zero. Since $\chi$ ignores small primes, the averages in fixed residue classes barely move. [`src/counterfeit.c`](src/counterfeit.c) gives, at $X=10^9$ and band $[100,10^4)$:
 
 | model | twin sum $/\mathcal A$ | fixed-class Chowla for $\lambda$ (max over $k,a\le10$) | Chowla for $g=\lambda\chi$ | Chowla for another multiplicative $f$ |
 |---|---|---|---|---|
