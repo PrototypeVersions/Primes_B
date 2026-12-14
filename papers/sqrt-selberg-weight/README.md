@@ -2,7 +2,7 @@
 
 `main.tex` (single file, amsart, no external .bib; uploads directly to Overleaf) and `main.pdf`, 9 pages.
 
-**What it proves.** All statements have complete proofs; none depends on Beale_A's unverified analysis.
+**What it proves.** All statements have complete proofs; none depends on Primes_A's unverified analysis.
 
 1. $W(n)=2\Lambda_{\sqrt n}(n)$ equals $2G_n^{(k-2)}(\tfrac12\log n)$, where $G_n$ is a box spline: the density of a sum of uniform random variables on $[0,\log p]$.
 2. The full sign pattern of $W$:
