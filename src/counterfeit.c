@@ -5,7 +5,7 @@
  *   standard   a = 1 - lam(m) lam(m-2)               (Selberg-type parity model)
  *   band       a = 1 - g(m) g(m-2),  g = lam * chi,
  *              chi(n) = +1 if no prime in [Y, Y^2) divides n, else -1
- *              (the band sign of Beale_A/PARITY_TEST.md, here at the literal shift 2)
+ *              (the band sign of Primes_A/PARITY_TEST.md, here at the literal shift 2)
  * Both counterfeits give zero weight to every twin pair (primes in I lie above Y^2).
  * Columns:
  *   T/A                 weighted twin sum / (S |I|)
