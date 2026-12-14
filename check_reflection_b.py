@@ -2,7 +2,7 @@
 
     W(n) = sum_{d | n, d^2 < n} mu(d) log(n / d^2)
 
-used in Beale_A/REFLECTION.md. Everything here is exact integer arithmetic on
+used in Primes_A/REFLECTION.md. Everything here is exact integer arithmetic on
 exp(W(n)), so no floating-point tolerance is involved in the sign checks.
 
 Checked for every squarefree n <= N (default N = 300000):
@@ -12,7 +12,7 @@ Checked for every squarefree n <= N (default N = 300000):
   4. k >= 3 with largest prime above sqrt(n)        W(n) = 0
   5. k = 4                      W(n) = -2 max(0, min(2a, T - 2d))
   6. sign table by k, including k = 6, where BOTH signs occur
-     (first negative case: 182490 = 2*3*5*7*11*79, just above Beale_A's
+     (first negative case: 182490 = 2*3*5*7*11*79, just above Primes_A's
       check range of 100000)
 Also:
   7. an explicit 6-factor example with all primes >= 11 and W < 0
